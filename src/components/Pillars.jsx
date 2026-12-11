@@ -6,7 +6,7 @@
 const pillars = [
   {
     name: "Wake Up",
-    text: "Begin before the day begins. Water, a few still minutes, and a morning that is yours — so the body starts from calm instead of catching up.",
+    text: "Begin before the day begins. Water, a few still minutes, and a morning that is yours, so the body starts from calm instead of catching up.",
   },
   {
     name: "Walk",
@@ -18,7 +18,7 @@ const pillars = [
   },
   {
     name: "Wellness",
-    text: "Nourish from the inside. Meals, sleep, and gut care that feel kind — a way of eating you can live inside, season after season.",
+    text: "Nourish from the inside. Meals, sleep, and gut care that feel kind: a way of eating you can live inside, season after season.",
   },
   {
     name: "Wonder",

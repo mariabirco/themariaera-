@@ -27,7 +27,7 @@ const offerings = [
   {
     title: "The 5W Season",
     meta: "A shorter guided season",
-    text: "A shorter season built on wake, walk, work, wellness, and wonder — for anyone ready to begin with structure, care, and a calmer gut.",
+    text: "A shorter season built on wake, walk, work, wellness, and wonder, for anyone ready to begin with structure, care, and a calmer gut.",
     points: [
       "The five pillars, practiced in real days",
       "Meals and rhythms chosen for your body",
