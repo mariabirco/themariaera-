@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/*
+  The Maria Era — brand tokens
+
+  Edit these values and the whole page follows. Tailwind classes map to them:
+    bg-ivory / text-ivory   soft ivory
+    bg-navy  / text-navy    deep navy
+    bg-gold  / text-gold    warm muted gold
+    font-serif              Cormorant Garamond (headings)
+    font-sans               Outfit (body)
+
+  If a Google Font cannot load, the browser uses the system faces listed after it.
+*/
+
+:root {
+  --brand-navy: #0F1D36;
+  --brand-ivory: #FAF7F2;
+  --brand-gold: #C9A86A;
+  --brand-serif: "Cormorant Garamond", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --brand-sans: "Outfit", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+@theme inline {
+  --color-navy: var(--brand-navy);
+  --color-ivory: var(--brand-ivory);
+  --color-gold: var(--brand-gold);
+  --font-serif: var(--brand-serif);
+  --font-sans: var(--brand-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--brand-ivory);
+  color: var(--brand-navy);
+  font-family: var(--brand-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--brand-gold);
+  color: var(--brand-navy);
+}
+
+/* A warm light at the top of the page so the ivory does not look flat. */
+.page-wash {
+  background-image: radial-gradient(
+    90% 55% at 50% -8%,
+    color-mix(in srgb, var(--brand-gold) 24%, transparent),
+    transparent 68%
+  );
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.arrive {
+  animation: arrive 1s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .arrive {
+    animation: none;
+  }
+}
