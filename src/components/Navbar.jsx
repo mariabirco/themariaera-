@@ -45,8 +45,16 @@ export default function Navbar() {
           <a
             href="#top"
             onClick={close}
-            className="inline-flex h-16 shrink-0 items-center text-[0.68rem] font-medium tracking-[0.34em] text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:text-xs"
+            className="inline-flex h-16 shrink-0 items-center gap-3 text-[0.68rem] font-medium tracking-[0.34em] text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:text-xs"
           >
+            <img
+              src="/logo.png"
+              alt=""
+              width="716"
+              height="716"
+              decoding="async"
+              className="h-10 w-10 shrink-0 object-contain"
+            />
             THE MARIA ERA
           </a>
 
