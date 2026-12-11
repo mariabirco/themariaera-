@@ -33,11 +33,84 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
+  overflow-x: clip;
   background-color: var(--brand-ivory);
   color: var(--brand-navy);
   font-family: var(--brand-sans);
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* One family. Headlines stay light, body stays regular, labels stay medium. */
+@layer components {
+  .eyebrow {
+    font-family: var(--brand-sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--brand-sans);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .section-title {
+    font-family: var(--brand-sans);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .copy {
+    font-family: var(--brand-sans);
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .meta {
+    font-family: var(--brand-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+}
+
+@media (min-width: 640px) {
+  .eyebrow {
+    font-size: 0.75rem;
+  }
+}
+
+strong,
+b {
+  font-weight: 500;
+}
+
+/* Navy copy never goes bold. Light, regular, and medium only. */
+.text-navy.font-bold,
+.text-navy.font-semibold,
+.text-navy.font-extrabold,
+.text-navy.font-black {
+  font-weight: 500;
 }
 
 ::selection {
@@ -48,7 +121,7 @@ body {
 /* Sit anchored sections just under the sticky header, with the
    section rule tucked behind the header's own line. */
 section[id] {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 5.5rem;
 }
 
 /* A warm light at the top of the page so the ivory does not look flat. */

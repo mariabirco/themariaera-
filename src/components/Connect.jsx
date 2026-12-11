@@ -6,28 +6,25 @@
 */
 
 import { BOOKING_HREF, EMAIL } from "../site.js";
+import WaveDivider from "./WaveDivider.jsx";
 
 export default function Connect() {
   return (
     <section
       id="connect"
-      className="flex min-h-[calc(100dvh-4rem)] items-center bg-navy text-ivory"
+      className="flex min-h-[calc(100dvh-5.5rem)] items-center bg-navy text-ivory"
     >
       <div className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8 sm:py-32">
-        <p className="text-[0.68rem] font-medium tracking-[0.38em] text-gold sm:text-xs">
-          CONNECT
-        </p>
-        <h2 className="mt-6 text-3xl font-light leading-[1.12] tracking-[-0.02em] text-balance sm:text-4xl lg:text-5xl">
+        <p className="eyebrow text-ivory">Connect</p>
+        <h2 className="section-title mt-6 text-3xl text-ivory sm:text-4xl lg:text-5xl">
           Begin with a conversation.
         </h2>
 
-        <div className="mx-auto mt-8 flex items-center justify-center gap-4" aria-hidden="true">
-          <span className="h-px w-10 bg-gold sm:w-14" />
-          <span className="size-1.5 rotate-45 bg-gold" />
-          <span className="h-px w-10 bg-gold sm:w-14" />
+        <div className="mt-8">
+          <WaveDivider tone="gold" path={1} length="short" className="mx-auto" />
         </div>
 
-        <p className="mx-auto mt-8 max-w-md text-base font-light leading-relaxed text-balance text-ivory sm:text-lg">
+        <p className="copy mx-auto mt-8 max-w-md text-base text-balance text-ivory sm:text-lg">
           If your body has been asking for a different pace, a discovery call is
           a gentle place to start.
         </p>
@@ -41,7 +38,7 @@ export default function Connect() {
           Book a Discovery Call
         </a>
 
-        <p className="mt-8 text-sm font-light text-ivory">
+        <p className="copy mt-8 text-sm text-ivory">
           Or write directly to{" "}
           <a
             href={`mailto:${EMAIL}`}
