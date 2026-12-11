@@ -7,25 +7,22 @@
     bg-ivory / text-ivory   soft ivory
     bg-navy  / text-navy    deep navy
     bg-gold  / text-gold    warm muted gold
-    font-serif              Cormorant Garamond (headings)
-    font-sans               Outfit (body)
+    font-sans               Inter
 
-  If a Google Font cannot load, the browser uses the system faces listed after it.
+  If the Google Font cannot load, the browser uses the system faces listed after it.
 */
 
 :root {
-  --brand-navy: #0F1D36;
-  --brand-ivory: #FAF7F2;
-  --brand-gold: #C9A86A;
-  --brand-serif: "Cormorant Garamond", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --brand-sans: "Outfit", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  --brand-navy: #14213d;
+  --brand-ivory: #f4f1ea;
+  --brand-gold: #c9a86a;
+  --brand-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
 @theme inline {
   --color-navy: var(--brand-navy);
   --color-ivory: var(--brand-ivory);
   --color-gold: var(--brand-gold);
-  --font-serif: var(--brand-serif);
   --font-sans: var(--brand-sans);
 }
 
@@ -46,6 +43,12 @@ body {
 ::selection {
   background: var(--brand-gold);
   color: var(--brand-navy);
+}
+
+/* Sit anchored sections just under the sticky header, with the
+   section rule tucked behind the header's own line. */
+section[id] {
+  scroll-margin-top: 4rem;
 }
 
 /* A warm light at the top of the page so the ivory does not look flat. */
