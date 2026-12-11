@@ -3,6 +3,8 @@
   The layout updates on its own.
 */
 
+import WaveDivider from "./WaveDivider.jsx";
+
 const pillars = [
   {
     name: "Wake Up",
@@ -28,40 +30,40 @@ const pillars = [
 
 export default function Pillars() {
   return (
-    <section id="pillars" className="border-t border-gold/40 px-5 sm:px-8">
-      <div className="mx-auto max-w-6xl py-20 sm:py-28">
+    <section id="pillars">
+      <WaveDivider tone="gold" path={0} />
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <div className="max-w-2xl">
-          <p className="text-[0.68rem] font-medium tracking-[0.38em] text-navy sm:text-xs">
-            5W TO FREEDOM
-          </p>
-          <h2 className="mt-5 text-3xl font-light leading-[1.12] tracking-[-0.02em] text-balance text-navy sm:text-4xl lg:text-5xl">
+          <p className="eyebrow text-navy">5W to Freedom</p>
+          <h2 className="section-title mt-5 text-3xl text-navy sm:text-4xl lg:text-5xl">
             Five ways back to yourself.
           </h2>
-          <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-navy sm:text-lg">
+          <p className="copy mt-6 max-w-xl text-base text-navy sm:text-lg">
             Wake, walk, work, wellness, and wonder. A quiet rhythm for a body
             that feels free, and a life with room to breathe.
           </p>
         </div>
 
-        <ol className="mt-14 border-b border-gold/40 sm:mt-16">
+        <ol className="mt-14 sm:mt-16">
           {pillars.map((pillar, index) => (
-            <li
-              key={pillar.name}
-              className="grid gap-3 border-t border-gold/40 py-8 sm:grid-cols-[4.5rem_13rem_minmax(0,1fr)] sm:items-baseline sm:gap-8 sm:py-10"
-            >
-              <span className="flex items-center gap-3 text-[0.68rem] font-medium tracking-[0.28em] text-navy">
-                <span className="size-1.5 rotate-45 bg-gold" aria-hidden="true" />
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="text-2xl font-light tracking-[-0.02em] text-navy sm:text-3xl">
-                {pillar.name}
-              </h3>
-              <p className="max-w-xl text-base font-light leading-relaxed text-navy">
-                {pillar.text}
-              </p>
+            <li key={pillar.name}>
+              <WaveDivider
+                tone={index % 2 === 0 ? "navy" : "gold"}
+                path={index + 1}
+                length="rule"
+              />
+              <div className="grid gap-3 py-8 sm:grid-cols-[4.5rem_13rem_minmax(0,1fr)] sm:items-baseline sm:gap-8 sm:py-10">
+                <span className="eyebrow flex items-center gap-3 text-navy">
+                  <span className="size-1.5 rotate-45 bg-gold" aria-hidden="true" />
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="section-title text-2xl text-navy sm:text-3xl">{pillar.name}</h3>
+                <p className="copy max-w-xl text-base text-navy">{pillar.text}</p>
+              </div>
             </li>
           ))}
         </ol>
+        <WaveDivider tone="gold" path={5} length="rule" />
       </div>
     </section>
   );

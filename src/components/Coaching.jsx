@@ -3,6 +3,8 @@
   Each object in the list becomes a card. `points` is optional.
 */
 
+import WaveDivider from "./WaveDivider.jsx";
+
 const offerings = [
   {
     title: "Discovery Call",
@@ -38,16 +40,15 @@ const offerings = [
 
 export default function Coaching() {
   return (
-    <section id="coaching" className="border-t border-gold/40 px-5 sm:px-8">
-      <div className="mx-auto max-w-6xl py-20 sm:py-28">
+    <section id="coaching">
+      <WaveDivider tone="duo" path={4} />
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <div className="max-w-2xl">
-          <p className="text-[0.68rem] font-medium tracking-[0.38em] text-navy sm:text-xs">
-            COACHING
-          </p>
-          <h2 className="mt-5 text-3xl font-light leading-[1.12] tracking-[-0.02em] text-balance text-navy sm:text-4xl lg:text-5xl">
+          <p className="eyebrow text-navy">Coaching</p>
+          <h2 className="section-title mt-5 text-3xl text-navy sm:text-4xl lg:text-5xl">
             Ways to work together.
           </h2>
-          <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-navy sm:text-lg">
+          <p className="copy mt-6 max-w-xl text-base text-navy sm:text-lg">
             Every partnership begins with a conversation. The shape of the work
             follows what your body actually needs.
           </p>
@@ -59,19 +60,15 @@ export default function Coaching() {
               key={offering.title}
               className="flex flex-col border border-gold/50 px-6 py-8 sm:px-8 sm:py-10"
             >
-              <p className="text-[0.68rem] font-medium tracking-[0.22em] text-navy">
-                {offering.meta}
-              </p>
-              <h3 className="mt-4 text-2xl font-light leading-snug tracking-[-0.02em] text-navy">
+              <p className="meta text-navy">{offering.meta}</p>
+              <h3 className="section-title mt-4 text-2xl leading-snug text-navy">
                 {offering.title}
               </h3>
-              <p className="mt-4 text-base font-light leading-relaxed text-navy">
-                {offering.text}
-              </p>
+              <p className="copy mt-4 text-base text-navy">{offering.text}</p>
               {offering.points ? (
                 <ul className="mt-6 space-y-3">
                   {offering.points.map((point) => (
-                    <li key={point} className="flex gap-3 text-sm font-light leading-relaxed text-navy">
+                    <li key={point} className="copy flex gap-3 text-sm text-navy">
                       <span
                         className="mt-[0.45rem] size-1.5 shrink-0 rotate-45 bg-gold"
                         aria-hidden="true"

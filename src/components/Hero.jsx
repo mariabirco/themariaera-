@@ -4,27 +4,28 @@
 */
 
 import { BOOKING_HREF } from "../site.js";
+import WaveDivider from "./WaveDivider.jsx";
 
 export default function Hero() {
   return (
     <section id="top" className="px-5 sm:px-8">
       <div className="mx-auto max-w-6xl py-16 sm:py-24 lg:py-28">
         <div className="arrive max-w-xl">
-          <p className="text-[0.68rem] font-medium tracking-[0.42em] text-navy sm:text-xs">
-            THE MARIA ERA
-          </p>
+          <p className="eyebrow text-navy">THE MARIA ERA</p>
 
-          <h1 className="mt-8 text-[2.7rem] font-light leading-[1.04] tracking-[-0.03em] text-balance text-navy sm:mt-10 sm:text-6xl lg:text-[4.35rem]">
-            Feel at home in your <em>body</em> again.
+          <h1 className="display mt-8 text-[2.7rem] text-navy sm:mt-10 sm:text-6xl lg:text-[4.35rem]">
+            Feel at home in your <em className="font-light italic">body</em> again.
           </h1>
 
-          <div className="mt-8 flex items-center gap-4 sm:mt-10" aria-hidden="true">
-            <span className="h-px w-10 bg-gold sm:w-14" />
-            <span className="size-1.5 rotate-45 bg-gold" />
-            <span className="h-px w-10 bg-gold sm:w-14" />
+          <p className="mt-5 max-w-md text-lg font-light italic leading-snug text-navy sm:mt-6 sm:text-xl">
+            Plan with peace, not from pressure
+          </p>
+
+          <div className="mt-7 sm:mt-8">
+            <WaveDivider tone="duo" path={0} length="short" />
           </div>
 
-          <p className="mt-8 max-w-md text-base font-light leading-relaxed text-balance text-navy sm:mt-10 sm:text-lg">
+          <p className="copy mt-7 max-w-md text-base text-balance text-navy sm:mt-8 sm:text-lg">
             Gut health and body transformation coaching: a grounded path back
             to energy, ease, and a body you trust.
           </p>
