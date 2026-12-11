@@ -1,0 +1,36 @@
+.connect {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 0%, rgba(201, 168, 106, 0.12), transparent 55%),
+    linear-gradient(180deg, var(--ivory) 0%, #efe9de 100%);
+  border-top: 1px solid var(--line);
+}
+
+.connect__inner {
+  text-align: left;
+}
+
+.connect__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.connect__email {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+.connect__email a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 168, 106, 0.55);
+}
+
+.connect__email a:hover {
+  color: var(--navy);
+  border-bottom-color: var(--gold);
+}
+
+.connect__booking-note {
+  margin-top: 1.25rem;
+}

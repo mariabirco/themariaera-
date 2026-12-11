@@ -1,0 +1,109 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(5rem, 12vw, 7rem) var(--space-inline) clamp(3.5rem, 8vw, 5rem);
+  overflow: hidden;
+  color: var(--ivory);
+  background:
+    radial-gradient(ellipse 70% 55% at 78% 18%, rgba(201, 168, 106, 0.16), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 12% 88%, rgba(244, 241, 234, 0.08), transparent 50%),
+    linear-gradient(165deg, #0f1a30 0%, var(--navy) 48%, #10182a 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(244, 241, 234, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.hero__photo-frame {
+  display: grid;
+  place-content: center;
+  gap: 0.65rem;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.28);
+}
+
+.hero__photo-hint {
+  letter-spacing: 0.06em;
+  text-transform: none;
+  font-size: 0.85rem;
+  color: rgba(244, 241, 234, 0.22);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 36rem;
+}
+
+.hero__brand {
+  font-size: clamp(1.35rem, 4.2vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-bottom: 1.35rem;
+  color: var(--ivory);
+  opacity: 0;
+  animation: fade-rise 1s var(--ease) 0.12s forwards;
+}
+
+.hero__brand::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin-top: 0.95rem;
+  background: var(--gold);
+}
+
+.hero__title {
+  font-size: clamp(2rem, 5.5vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.15rem;
+  opacity: 0;
+  animation: fade-rise 1s var(--ease) 0.28s forwards;
+}
+
+.hero__lead {
+  font-size: clamp(1rem, 2.2vw, 1.125rem);
+  line-height: 1.7;
+  color: rgba(244, 241, 234, 0.72);
+  max-width: 30rem;
+  margin-bottom: 2.1rem;
+  opacity: 0;
+  animation: fade-rise 1s var(--ease) 0.44s forwards;
+}
+
+.hero .cta {
+  opacity: 0;
+  animation: fade-rise 1s var(--ease) 0.6s forwards;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    justify-content: center;
+  }
+}
