@@ -2,13 +2,10 @@
   Book a discovery call.
 
   EMAIL is the address on the page.
-  BOOKING_HREF is the button. It opens a draft email for now.
-  When you have a scheduler, paste that link here instead, for example:
-    const BOOKING_HREF = "https://cal.com/your-name/discovery";
+  BOOKING_HREF opens Maria's Google Calendar appointment page.
 */
 
-const EMAIL = "hello@themariaera.com";
-const BOOKING_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent("Discovery Call")}`;
+import { BOOKING_HREF, EMAIL } from "../site.js";
 
 export default function Connect() {
   return (
@@ -32,11 +29,13 @@ export default function Connect() {
 
         <p className="mx-auto mt-8 max-w-md text-base font-light leading-relaxed text-balance text-ivory sm:text-lg">
           If your body has been asking for a different pace, a discovery call is
-          a gentle place to start. Write a few lines about where you are.
+          a gentle place to start.
         </p>
 
         <a
           href={BOOKING_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-10 inline-flex min-h-12 items-center justify-center bg-ivory px-7 text-[0.95rem] font-medium tracking-wide text-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
         >
           Book a Discovery Call

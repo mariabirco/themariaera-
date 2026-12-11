@@ -1,6 +1,6 @@
 # The Maria Era
 
-The official website for [themariaera.com](https://themariaera.com) — gut health and body transformation coaching with Maria Birco.
+The official website for [themariaera.com](https://themariaera.com): gut health and body transformation coaching with Maria Birco.
 
 This is a static site built with Vite, React, and Tailwind CSS. There is no server. `npm run build` writes a plain `dist/` folder that Cloudflare Pages can publish as-is. Node.js 20 is pinned in `.node-version`.
 
@@ -26,11 +26,10 @@ This is a static site built with Vite, React, and Tailwind CSS. There is no serv
 | File | Section |
 | --- | --- |
 | `src/components/Navbar.jsx` | Sticky header, wordmark, and links |
-| `src/components/Hero.jsx` | Opening statement and portrait |
+| `src/components/Hero.jsx` | Opening statement |
 | `src/components/Pillars.jsx` | 5W to Freedom |
 | `src/components/About.jsx` | My Story |
 | `src/components/Coaching.jsx` | Coaching offerings |
-| `src/components/Testimonials.jsx` | Client stories |
 | `src/components/Connect.jsx` | Book a discovery call |
 | `src/components/Footer.jsx` | Closing line |
 
