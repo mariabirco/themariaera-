@@ -48,7 +48,7 @@ export default function Navbar() {
             className="inline-flex h-16 shrink-0 items-center gap-3 text-[0.68rem] font-medium tracking-[0.34em] text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:text-xs"
           >
             <img
-              src="/logo.png"
+              src="/logo-nav.png"
               alt=""
               width="716"
               height="716"
