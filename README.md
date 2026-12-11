@@ -21,7 +21,20 @@ This is a static site built with Vite, React, and Tailwind CSS. There is no serv
 
 4. Open the address Vite prints, usually [http://localhost:5173](http://localhost:5173). Saving a file refreshes the page.
 
-The page itself is `src/App.jsx`. Brand colors and fonts are in `src/index.css`. Put photos in `public/images/` and use them as `/images/your-photo.jpg`.
+`src/App.jsx` assembles the homepage. Each section is its own file in `src/components/`, so you can edit one part at a time:
+
+| File | Section |
+| --- | --- |
+| `src/components/Navbar.jsx` | Sticky header, wordmark, and links |
+| `src/components/Hero.jsx` | Opening statement and portrait |
+| `src/components/Pillars.jsx` | 5W to Freedom |
+| `src/components/About.jsx` | My Story |
+| `src/components/Coaching.jsx` | Coaching offerings |
+| `src/components/Testimonials.jsx` | Client stories |
+| `src/components/Connect.jsx` | Book a discovery call |
+| `src/components/Footer.jsx` | Closing line |
+
+Brand colors and the Inter font are in `src/index.css`. Put photos in `public/images/` and use them as `/images/your-photo.jpg`.
 
 ## Deploy on Cloudflare Pages
 
