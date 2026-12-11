@@ -1,0 +1,38 @@
+.offerings {
+  background: var(--ivory);
+  border-top: 1px solid var(--line);
+}
+
+.offerings__list {
+  list-style: none;
+  display: grid;
+  gap: 2rem;
+}
+
+.offerings__item {
+  max-width: 34rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.offerings__name {
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.55rem;
+}
+
+.offerings__copy {
+  color: var(--ink-muted);
+}
+
+@media (min-width: 860px) {
+  .offerings__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .offerings__item {
+    max-width: none;
+  }
+}
