@@ -9,7 +9,6 @@ const links = [
   { href: "#pillars", label: "5W to Freedom" },
   { href: "#story", label: "My Story" },
   { href: "#coaching", label: "Coaching" },
-  { href: "#testimonials", label: "Testimonials" },
   { href: "#connect", label: "Connect" },
 ];
 

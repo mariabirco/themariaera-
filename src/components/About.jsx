@@ -11,7 +11,7 @@
 
 const paragraphs = [
   "Maria Birco coaches people who are ready to understand their gut and feel at home in their bodies again. The work is personal, unhurried, and built around daily life.",
-  "She came to this work through her own body. This is the place for that story — what shifted, what she stopped forcing, and what she now trusts about food, rest, and pace.",
+  "She came to this work through her own body: what shifted, what she stopped forcing, and what she now trusts about food, rest, and pace.",
   "She walks with people who are tired of starting over. The work is gut health, body transformation, and a rhythm that can stay.",
 ];
 
@@ -35,14 +35,11 @@ export default function About() {
 
         <figure className="order-2 mx-auto w-full max-w-md lg:order-1 lg:mx-0">
           <div className="border border-gold/60 p-3 sm:p-4">
-            <div className="flex aspect-[3/4] flex-col items-center justify-center bg-navy/[0.04] px-6 text-center">
-              <span className="size-1.5 rotate-45 bg-gold" aria-hidden="true" />
-              <p className="mt-5 text-[0.68rem] font-medium tracking-[0.32em] text-navy">
-                PORTRAIT
-              </p>
-              <p className="mt-3 text-sm font-light leading-relaxed text-navy">
-                public/images/maria-story.jpg
-              </p>
+            <div
+              className="flex aspect-[3/4] items-center justify-center bg-navy/[0.04]"
+              aria-hidden="true"
+            >
+              <span className="size-1.5 rotate-45 bg-gold" />
             </div>
           </div>
           <figcaption className="mt-4 text-[0.68rem] font-medium tracking-[0.28em] text-navy">

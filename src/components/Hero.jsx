@@ -1,6 +1,6 @@
 /*
   Opening statement. Edit the headline and the short paragraph in place.
-  The button scrolls to the Connect section.
+  The button opens the Discovery Call calendar link.
 
   When the portrait is ready, replace the inner frame with:
 
@@ -10,6 +10,8 @@
       className="aspect-[3/4] h-full w-full object-cover"
     />
 */
+
+const BOOKING_HREF = "https://calendar.app.google/rxL88J1bPXNSgykJA";
 
 export default function Hero() {
   return (
@@ -31,12 +33,14 @@ export default function Hero() {
           </div>
 
           <p className="mt-8 max-w-md text-base font-light leading-relaxed text-balance text-navy sm:mt-10 sm:text-lg">
-            Gut health and body transformation coaching — a grounded path back
+            Gut health and body transformation coaching: a grounded path back
             to energy, ease, and a body you trust.
           </p>
 
           <a
-            href="#connect"
+            href={BOOKING_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-10 inline-flex min-h-12 items-center justify-center bg-navy px-7 text-[0.95rem] font-medium tracking-wide text-ivory transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:mt-12"
           >
             Book a Discovery Call
@@ -45,14 +49,11 @@ export default function Hero() {
 
         <figure className="mx-auto w-full max-w-sm lg:max-w-md lg:justify-self-end">
           <div className="border border-gold/60 p-3 sm:p-4">
-            <div className="flex aspect-[3/4] flex-col items-center justify-center bg-navy/[0.04] px-6 text-center">
-              <span className="size-1.5 rotate-45 bg-gold" aria-hidden="true" />
-              <p className="mt-5 text-[0.68rem] font-medium tracking-[0.32em] text-navy">
-                PORTRAIT
-              </p>
-              <p className="mt-3 text-sm font-light leading-relaxed text-navy">
-                public/images/maria-hero.jpg
-              </p>
+            <div
+              className="flex aspect-[3/4] items-center justify-center bg-navy/[0.04]"
+              aria-hidden="true"
+            >
+              <span className="size-1.5 rotate-45 bg-gold" />
             </div>
           </div>
         </figure>
