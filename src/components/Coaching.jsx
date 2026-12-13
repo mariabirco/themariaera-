@@ -1,20 +1,20 @@
-/*
-  Work with me. Edit a card, add one, or delete one.
-  Each object in the list becomes a card. `points` is optional.
-*/
+import BookLink from "./BookLink.jsx";
+import Reveal from "./Reveal.jsx";
+import Section from "./Section.jsx";
 
-import WaveDivider from "./WaveDivider.jsx";
+const NAVY = "#14213D";
 
 const offerings = [
   {
     title: "Discovery Call",
-    meta: "30 minutes · complimentary",
+    meta: "30 minutes, complimentary",
     text: "A calm first conversation. We talk about where you are, what your body has been asking for, and whether working together feels right.",
     points: [
       "Space to say what has not been working",
       "A clear sense of whether we are a fit",
       "A clear next step, either way",
     ],
+    featured: true,
   },
   {
     title: "1:1 Gut Health & Body Transformation Coaching",
@@ -29,7 +29,7 @@ const offerings = [
   {
     title: "The 5W Season",
     meta: "A shorter guided season",
-    text: "A shorter season built on wake, walk, work, wellness, and wonder, for anyone ready to begin with structure, care, and a calmer gut.",
+    text: "A shorter season built on wake, walk, work, wonder, and wellness, for anyone ready to begin with structure, care, and a calmer gut.",
     points: [
       "The five pillars, practiced in real days",
       "Meals and rhythms chosen for your body",
@@ -38,50 +38,49 @@ const offerings = [
   },
 ];
 
+const radii = ["2.7rem 3.3rem 2.5rem 3.2rem", "3.2rem 2.5rem 3.3rem 2.6rem", "2.5rem 3.4rem 2.6rem 3.1rem"];
+
 export default function Coaching() {
   return (
-    <section id="coaching">
-      <WaveDivider tone="duo" path={4} />
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <div className="max-w-2xl">
-          <p className="eyebrow text-navy">Coaching</p>
-          <h2 className="section-title mt-5 text-3xl text-navy sm:text-4xl lg:text-5xl">
-            Ways to work together.
-          </h2>
-          <p className="copy mt-6 max-w-xl text-base text-navy sm:text-lg">
-            Every partnership begins with a conversation. The shape of the work
-            follows what your body actually needs.
-          </p>
-        </div>
+    <Section id="coaching" className="band-ivory" edgeFill={NAVY} edgeVariant={3}>
+      <Reveal>
+        <p className="eyebrow text-navy">Coaching</p>
+        <h2 className="section-title mt-5 max-w-xl text-4xl text-navy sm:text-5xl lg:text-[3.4rem]">
+          Ways to work together.
+        </h2>
+        <p className="copy mt-6 max-w-xl text-base text-navy sm:text-lg">
+          Every partnership begins with a conversation. The shape of the work follows what your body actually needs.
+        </p>
+      </Reveal>
 
-        <ul className="mt-14 grid gap-5 sm:mt-16 lg:grid-cols-3 lg:gap-6">
-          {offerings.map((offering) => (
-            <li
-              key={offering.title}
-              className="flex flex-col border border-gold/50 px-6 py-8 sm:px-8 sm:py-10"
+      <ul className="mt-12 grid list-none gap-5 p-0 sm:mt-16 lg:grid-cols-3 lg:items-stretch lg:gap-6">
+        {offerings.map((offering, index) => (
+          <Reveal as="li" key={offering.title} delay={index * 90} className="h-full">
+            <div
+              className={`soft-card flex h-full flex-col px-6 py-8 sm:px-7 sm:py-10 ${offering.featured ? "soft-card-gold" : ""}`}
+              style={{ borderRadius: radii[index] }}
             >
-              <p className="meta text-navy">{offering.meta}</p>
-              <h3 className="section-title mt-4 text-2xl leading-snug text-navy">
-                {offering.title}
-              </h3>
-              <p className="copy mt-4 text-base text-navy">{offering.text}</p>
-              {offering.points ? (
+              <div className="relative flex h-full flex-col">
+                <p className="pill-label">{offering.meta}</p>
+                <h3 className="section-title mt-5 text-[1.85rem] leading-tight text-navy">{offering.title}</h3>
+                <p className="copy mt-4 text-base text-navy">{offering.text}</p>
                 <ul className="mt-6 space-y-3">
                   {offering.points.map((point) => (
                     <li key={point} className="copy flex gap-3 text-sm text-navy">
                       <span
-                        className="mt-[0.45rem] size-1.5 shrink-0 rotate-45 bg-gold"
+                        className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-gold shadow-[0_0_8px_rgba(201,168,106,0.85)]"
                         aria-hidden="true"
                       />
                       <span>{point}</span>
                     </li>
                   ))}
                 </ul>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+                {offering.featured ? <BookLink className="btn btn-primary mt-8 self-start" /> : null}
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </ul>
+    </Section>
   );
 }

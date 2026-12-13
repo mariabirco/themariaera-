@@ -1,32 +1,53 @@
-/*
-  My Story. Rewrite the paragraphs in your own voice.
-*/
+import Reveal from "./Reveal.jsx";
+import Section from "./Section.jsx";
 
-import WaveDivider from "./WaveDivider.jsx";
+const IVORY = "#FAF7F2";
 
 const paragraphs = [
-  "Maria Birco coaches people who are ready to understand their gut and feel at home in their bodies again. The work is personal, unhurried, and built around daily life.",
-  "She came to this work through her own body: what shifted, what she stopped forcing, and what she now trusts about food, rest, and pace.",
-  "She walks with people who are tired of starting over. The work is gut health, body transformation, and a rhythm that can stay.",
+  "I was born and raised in the Philippines. I have lived on my own since I was sixteen.",
+  "At twenty-one I began my career in hospitality. I spent four years in real estate, and three years teaching pole dancing.",
+  "Then I made a conscious choice. I shifted from high-pressure sales into gut health and body transformation coaching, so people can feel at home in their bodies and build a life of real freedom.",
 ];
 
 export default function About() {
   return (
-    <section id="story">
-      <WaveDivider tone="navy" path={2} />
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <div className="max-w-xl">
-          <p className="eyebrow text-navy">My Story</p>
-          <h2 className="section-title mt-5 text-3xl text-navy sm:text-4xl lg:text-5xl">
-            Care that started in her own body.
+    <Section id="story" className="band-bright" edgeFill={IVORY} edgeVariant={2}>
+      <div className="story-layout">
+        <Reveal className="story-heading">
+          <p className="eyebrow text-navy">Share Our Story</p>
+          <h2 className="section-title mt-5 max-w-md text-4xl text-navy sm:text-5xl lg:text-[3.4rem]">
+            The choice that changed my work.
           </h2>
-          <div className="copy mt-8 space-y-5 text-base text-navy sm:text-lg">
+        </Reveal>
+
+        <Reveal className="story-portrait" delay={80}>
+          <figure className="portrait">
+            <div className="portrait-halo" aria-hidden="true" />
+            <div className="portrait-arch">
+              <img
+                src="/images/maria-portrait.png"
+                alt="Maria Birco, gut health and body transformation coach"
+                width="1000"
+                height="1000"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span className="font-serif text-3xl italic text-navy">Maria Birco</span>
+              <span className="copy text-sm tracking-wide text-navy">Gut health and body transformation</span>
+            </figcaption>
+          </figure>
+        </Reveal>
+
+        <Reveal className="story-body" delay={140}>
+          <div className="copy max-w-xl space-y-5 text-base text-navy sm:text-lg">
             {paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </div>
+          <p className="lede mt-8 max-w-md">Feel at home in your body, and build a life of real freedom.</p>
+        </Reveal>
       </div>
-    </section>
+    </Section>
   );
 }
