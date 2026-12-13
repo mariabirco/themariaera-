@@ -4,9 +4,10 @@ import Section from "./Section.jsx";
 const IVORY = "#FAF7F2";
 
 const paragraphs = [
-  "I was born and raised in the Philippines. I have lived on my own since I was sixteen.",
-  "At twenty-one I began my career in hospitality. I spent four years in real estate, and three years teaching pole dancing.",
-  "Then I made a conscious choice. I shifted from high-pressure sales into gut health and body transformation coaching, so people can feel at home in their bodies and build a life of real freedom.",
+  "I was born and raised in the Philippines. I have lived on my own since age 21.",
+  "I built a career in hospitality, then discovered handling properties through Airbnb, which naturally led into real estate selling and leasing.",
+  "I stay active, moving my body every day. That steady care is the same freedom I want for you.",
+  "There was a moment I chose a different pace. I shifted from high-pressure sales into gut health and body transformation coaching, so people like you can feel at home in your bodies and build a life of real freedom.",
 ];
 
 export default function About() {
@@ -14,7 +15,7 @@ export default function About() {
     <Section id="story" className="band-bright" edgeFill={IVORY} edgeVariant={2}>
       <div className="story-layout">
         <Reveal className="story-heading">
-          <p className="eyebrow text-navy">Share Our Story</p>
+          <p className="eyebrow text-navy">Share Maria's Story</p>
           <h2 className="section-title mt-5 max-w-md text-4xl text-navy sm:text-5xl lg:text-[3.4rem]">
             The choice that changed my work.
           </h2>
