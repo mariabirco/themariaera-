@@ -1,19 +1,17 @@
 /*
-  The Maria Era — homepage
+  The Maria Era homepage.
 
-  Each section lives in its own file under src/components/.
-  Open one file to change that part of the page:
+  Each section lives in its own file under src/components/:
 
-    Navbar.jsx          wordmark and links
-    Hero.jsx            opening statement
-    Pillars.jsx         5W to Freedom
-    About.jsx           Maria's story
-    Coaching.jsx        ways to work together
-    Connect.jsx         discovery call
-    Footer.jsx          the closing line
+    Navbar.jsx     wordmark and links
+    Hero.jsx       opening statement and discovery call
+    Pillars.jsx    5W to Freedom
+    About.jsx      Share Our Story
+    Coaching.jsx   ways to work together
+    Connect.jsx    discovery call
+    Footer.jsx     the closing line
 
-  Photos go in public/images/. Use them like this:
-    <img src="/images/portrait.jpg" alt="Maria Birco" />
+  Photos go in public/images/.
 */
 
 import Navbar from "./components/Navbar.jsx";
@@ -26,7 +24,7 @@ import Footer from "./components/Footer.jsx";
 
 export default function App() {
   return (
-    <div className="page-wash flex min-h-dvh flex-col bg-ivory font-sans text-navy">
+    <div className="flex min-h-dvh flex-col bg-ivory-bright font-sans text-navy">
       <Navbar />
       <main className="flex-1">
         <Hero />
