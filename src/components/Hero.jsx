@@ -33,7 +33,8 @@ export default function Hero() {
           <div className="mt-8 flex flex-col items-start gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
             <BookLink />
             <a href="#pillars" className="btn btn-ghost">
-              Explore the 5Ws
+              <span className="btn-glitter" aria-hidden="true" />
+              <span className="btn-label">Explore the 5Ws</span>
             </a>
           </div>
           <p className="quiet-note mt-4">30 minutes, complimentary</p>

@@ -75,7 +75,12 @@ export default function Coaching() {
                     </li>
                   ))}
                 </ul>
-                {offering.featured ? <BookLink className="btn btn-primary mt-8 self-start" /> : null}
+                {offering.featured ? (
+                  <div className="mt-8 flex flex-col items-start gap-4 self-start">
+                    <BookLink className="btn btn-primary" />
+                    <p className="quiet-note">30 minutes, complimentary</p>
+                  </div>
+                ) : null}
               </div>
             </div>
           </Reveal>

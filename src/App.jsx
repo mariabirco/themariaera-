@@ -6,7 +6,7 @@
     Navbar.jsx     wordmark and links
     Hero.jsx       opening statement and discovery call
     Pillars.jsx    5W to Freedom
-    About.jsx      Share Our Story
+    About.jsx      Share Maria's Story
     Coaching.jsx   ways to work together
     Connect.jsx    discovery call
     Footer.jsx     the closing line
@@ -24,7 +24,7 @@ import Footer from "./components/Footer.jsx";
 
 export default function App() {
   return (
-    <div className="flex min-h-dvh flex-col bg-ivory-bright font-sans text-navy">
+    <div className="page-shell flex min-h-dvh flex-col bg-ivory-bright font-sans text-navy">
       <Navbar />
       <main className="flex-1">
         <Hero />

@@ -34,6 +34,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -231,9 +232,78 @@ button:focus-visible {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 1;
     border-radius: inherit;
     background: linear-gradient(180deg, rgba(255, 253, 249, 0.22), transparent 46%);
     pointer-events: none;
+  }
+
+  .btn-glitter {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .btn-glitter::before {
+    content: "";
+    position: absolute;
+    top: -45%;
+    bottom: -45%;
+    left: 0;
+    width: 32%;
+    background: linear-gradient(
+      108deg,
+      transparent 0%,
+      rgba(201, 168, 106, 0) 16%,
+      rgba(232, 213, 168, 0.22) 38%,
+      rgba(255, 246, 220, 0.62) 49%,
+      rgba(255, 252, 245, 0.78) 52%,
+      rgba(201, 168, 106, 0.62) 60%,
+      rgba(201, 168, 106, 0) 76%,
+      transparent 100%
+    );
+    transform: translate3d(-220%, 0, 0);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .btn-glitter::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 40%, rgba(255, 250, 235, 0.98) 0 1.15px, transparent 2.3px),
+      radial-gradient(circle at 32% 68%, rgba(201, 168, 106, 1) 0 1px, transparent 2.1px),
+      radial-gradient(circle at 48% 32%, rgba(255, 248, 220, 0.95) 0 1.2px, transparent 2.4px),
+      radial-gradient(circle at 64% 62%, rgba(232, 213, 168, 1) 0 0.9px, transparent 2px),
+      radial-gradient(circle at 78% 36%, rgba(255, 252, 245, 0.95) 0 1.05px, transparent 2.2px),
+      radial-gradient(circle at 86% 70%, rgba(201, 168, 106, 0.95) 0 0.85px, transparent 1.9px);
+    opacity: 0;
+    transform: scale(0.94);
+    pointer-events: none;
+  }
+
+  .btn:hover .btn-glitter::before,
+  .btn:focus-visible .btn-glitter::before,
+  .menu-button:hover .btn-glitter::before,
+  .menu-button:focus-visible .btn-glitter::before {
+    opacity: 1;
+    animation: gold-shimmer 0.95s var(--ease-out) forwards;
+  }
+
+  .btn:hover .btn-glitter::after,
+  .btn:focus-visible .btn-glitter::after,
+  .menu-button:hover .btn-glitter::after,
+  .menu-button:focus-visible .btn-glitter::after {
+    animation: gold-glint 1.35s ease-in-out infinite;
+  }
+
+  .btn-label {
+    position: relative;
+    z-index: 2;
   }
 
   .btn-primary {
@@ -395,23 +465,47 @@ button:focus-visible {
 
   .medallion {
     position: relative;
+    isolation: isolate;
+    overflow: visible;
     aspect-ratio: 1;
     width: 100%;
   }
 
+  .medallion::before {
+    content: "";
+    position: absolute;
+    inset: -22%;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 46%,
+      rgba(255, 248, 230, 0.72) 0%,
+      rgba(201, 168, 106, 0.42) 28%,
+      rgba(201, 168, 106, 0.16) 46%,
+      rgba(158, 27, 50, 0.06) 60%,
+      transparent 74%
+    );
+    filter: blur(12px);
+    pointer-events: none;
+    animation: breathe 8.5s ease-in-out infinite;
+  }
+
   .medallion-glow {
     position: absolute;
-    inset: 6%;
+    inset: -8%;
+    z-index: 1;
     border-radius: 50% 46% 54% 48% / 48% 54% 46% 52%;
     background:
-      radial-gradient(circle at 40% 38%, rgba(255, 253, 249, 0.95), rgba(201, 168, 106, 0.62) 46%, rgba(158, 27, 50, 0.16) 70%, transparent 76%);
-    filter: blur(2px);
+      radial-gradient(circle at 40% 38%, rgba(255, 252, 246, 0.88), rgba(232, 213, 168, 0.55) 38%, rgba(201, 168, 106, 0.18) 58%, transparent 74%);
+    filter: blur(6px);
+    pointer-events: none;
     animation: breathe 8s ease-in-out infinite;
   }
 
   .medallion-ring {
     position: absolute;
     inset: 12%;
+    z-index: 2;
     display: grid;
     place-items: center;
     border-radius: 48% 52% 46% 54% / 50% 46% 54% 50%;
@@ -427,6 +521,9 @@ button:focus-visible {
   .medallion-ring img {
     width: 70%;
     height: auto;
+    filter:
+      drop-shadow(0 0 8px rgba(201, 168, 106, 0.7))
+      drop-shadow(0 0 18px rgba(201, 168, 106, 0.36));
   }
 
   .portrait {
@@ -508,18 +605,89 @@ button:focus-visible {
     opacity: 0.28;
   }
 
-  .site-header {
-    background: var(--brand-ivory-bright);
-    box-shadow: 0 12px 36px rgba(20, 33, 61, 0.05);
+  .page-shell {
+    overflow-x: clip;
   }
 
-  .site-header.is-open {
-    overflow: hidden;
-    border-bottom-right-radius: 2.25rem;
-    border-bottom-left-radius: 2.25rem;
+  .site-header {
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+  }
+
+  .header-surface {
+    position: relative;
+    z-index: 1;
+    background: #ffffff;
+  }
+
+  .header-wave {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 1.85rem;
+    margin-top: -7px;
+    pointer-events: none;
+  }
+
+  .logo-mark {
+    position: relative;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    place-items: center;
+    overflow: visible;
+  }
+
+  .logo-mark::before,
+  .logo-bleed {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .logo-mark::before {
+    content: "";
+    inset: -46%;
+    z-index: 0;
+    background: radial-gradient(
+      circle at 50% 54%,
+      rgba(255, 246, 224, 0.75) 0%,
+      rgba(201, 168, 106, 0.46) 32%,
+      rgba(201, 168, 106, 0.14) 52%,
+      rgba(158, 27, 50, 0.05) 64%,
+      transparent 76%
+    );
+    filter: blur(7px);
+    animation: breathe 7.5s ease-in-out infinite;
+  }
+
+  .logo-bleed {
+    inset: -16%;
+    z-index: 0;
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 250, 236, 0.95) 0%,
+      rgba(232, 213, 168, 0.62) 36%,
+      rgba(201, 168, 106, 0.18) 58%,
+      transparent 74%
+    );
+    filter: blur(2px);
+  }
+
+  .logo-mark img {
+    position: relative;
+    z-index: 1;
+    filter:
+      drop-shadow(0 0 5px rgba(201, 168, 106, 0.75))
+      drop-shadow(0 0 12px rgba(201, 168, 106, 0.4));
   }
 
   .menu-button {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
@@ -533,6 +701,18 @@ button:focus-visible {
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--brand-navy);
+    transition:
+      transform 0.45s var(--ease-out),
+      box-shadow 0.45s var(--ease-out),
+      background-color 0.45s ease;
+  }
+
+  .menu-button:hover {
+    transform: translateY(-2px);
+    background: rgba(201, 168, 106, 0.2);
+    box-shadow:
+      inset 0 0 0 1px rgba(201, 168, 106, 0.85),
+      0 10px 22px rgba(201, 168, 106, 0.22);
   }
 
   .skip-link {
@@ -631,6 +811,10 @@ button:focus-visible {
 
   .organic-edge {
     height: 9.5rem;
+  }
+
+  .header-wave {
+    height: 2.15rem;
   }
 
   .hero-visual {
@@ -761,6 +945,32 @@ button:focus-visible {
   }
 }
 
+@keyframes gold-shimmer {
+  0% {
+    transform: translate3d(-220%, 0, 0);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(420%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes gold-glint {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -769,18 +979,23 @@ button:focus-visible {
   .arrive,
   .arrive-2,
   .arrive-3,
+  .medallion::before,
   .medallion-glow,
   .medallion-ring,
+  .logo-mark::before,
   .portrait-halo,
   .edge-gold,
   .btn-primary::after,
-  .btn-light::after {
+  .btn-light::after,
+  .btn-glitter::before,
+  .btn-glitter::after {
     animation: none;
   }
 
   .btn-primary:hover,
   .btn-light:hover,
   .btn-ghost:hover,
+  .menu-button:hover,
   .soft-card:hover {
     transform: none;
   }
