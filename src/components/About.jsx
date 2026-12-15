@@ -6,7 +6,7 @@ const IVORY = "#FAF7F2";
 const paragraphs = [
   "My given name is Lorseene, the spelling on my passport. It is made from my mother, Lorna, and my father, Senen, in the Filipino tradition of combining parents' names. Both of them live in that one name.",
   "Maria is the name that has always been with me. Maria is the one becoming, and Lorseene is the little girl who walks beside me and shares every step.",
-  "I was born and raised in the Philippines. I have lived on my own since I was 16. At 21 I began in hospitality, then the care of homes through Airbnb, then four years in real estate. Now I am shifting into coaching in gut health and body transformation.",
+  "I was born and raised in the Philippines, living on my own since twenty-one, when I also began in hospitality, then the care of homes through Airbnb, then four years in real estate. Now I am shifting into coaching in gut health and body transformation.",
   "I am building my life around the 5Ws to Freedom: Wake Up, Walk, Work, Wonder, and Wellness. This is the path of my book, How to Claim Your Free Dream Life: Using the 5Ws to Freedom.",
   "In this season of becoming, I am committing to my health. I am letting go of vaping, practicing intentional fasting, and investing in restoring my smile in 2027.",
 ];
