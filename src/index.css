@@ -743,17 +743,107 @@ button:focus-visible {
   }
 
   .nav-link {
+    position: relative;
     color: var(--brand-navy);
     text-decoration: none;
-    text-underline-offset: 0.35rem;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    transition: text-decoration-color 0.35s ease;
   }
 
-  .nav-link:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--brand-gold);
+  .nav-label {
+    position: relative;
+    display: inline-block;
+    color: var(--brand-navy);
+    white-space: nowrap;
+  }
+
+  .nav-sheen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: transparent;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    background-image: linear-gradient(
+      105deg,
+      transparent 0%,
+      transparent 38%,
+      #14213d 44%,
+      #2a4a7c 48%,
+      #c9a86a 52%,
+      #f6ead0 54.5%,
+      #c9a86a 57%,
+      #1e3a68 62%,
+      #14213d 66%,
+      transparent 74%
+    );
+    background-size: 240% 100%;
+    background-position: 130% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    opacity: 0;
+  }
+
+  .nav-label::before {
+    content: "";
+    position: absolute;
+    top: -0.32rem;
+    right: 0.05rem;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffaf0 0%, #c9a86a 58%, transparent 72%);
+    box-shadow:
+      0 0 6px rgba(201, 168, 106, 0.9),
+      -1.35rem 1.05rem 0 0 #14213d,
+      -1.35rem 1.05rem 5px 0 rgba(42, 74, 124, 0.55);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .nav-label::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -0.28rem;
+    left: 0;
+    height: 1.5px;
+    border-radius: 999px;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #14213d 12%,
+      #2a4a7c 32%,
+      #c9a86a 48%,
+      #f6ead0 52%,
+      #c9a86a 58%,
+      #1e3a68 74%,
+      #14213d 88%,
+      transparent 100%
+    );
+    background-size: 220% 100%;
+    background-position: 100% 50%;
+    opacity: 0;
+    transform: scaleX(0.35);
+    transform-origin: center;
+    pointer-events: none;
+  }
+
+  .nav-link:hover .nav-sheen,
+  .nav-link:focus-visible .nav-sheen {
+    opacity: 1;
+    animation: nav-sheen 1.45s ease-in-out infinite;
+  }
+
+  .nav-link:hover .nav-label::before,
+  .nav-link:focus-visible .nav-label::before {
+    animation: nav-glint 1.25s ease-in-out infinite;
+  }
+
+  .nav-link:hover .nav-label::after,
+  .nav-link:focus-visible .nav-label::after {
+    opacity: 1;
+    transform: scaleX(1);
+    animation: nav-line 1.45s ease-in-out infinite;
   }
 
   .mail-link {
@@ -972,6 +1062,41 @@ button:focus-visible {
   }
 }
 
+@keyframes nav-sheen {
+  0% {
+    background-position: 130% 50%;
+    opacity: 0.35;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    background-position: -30% 50%;
+    opacity: 1;
+  }
+}
+
+@keyframes nav-line {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes nav-glint {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -989,8 +1114,30 @@ button:focus-visible {
   .btn-primary::after,
   .btn-light::after,
   .btn-glitter::before,
-  .btn-glitter::after {
+  .btn-glitter::after,
+  .nav-sheen,
+  .nav-label::before,
+  .nav-label::after {
     animation: none;
+  }
+
+  .nav-link:hover .nav-sheen,
+  .nav-link:focus-visible .nav-sheen {
+    opacity: 1;
+    background-position: 42% 50%;
+  }
+
+  .nav-link:hover .nav-label::before,
+  .nav-link:focus-visible .nav-label::before {
+    opacity: 0.9;
+    transform: none;
+  }
+
+  .nav-link:hover .nav-label::after,
+  .nav-link:focus-visible .nav-label::after {
+    opacity: 1;
+    transform: scaleX(1);
+    background-position: 40% 50%;
   }
 
   .btn-primary:hover,

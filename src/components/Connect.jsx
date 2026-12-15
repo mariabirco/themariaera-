@@ -30,12 +30,13 @@ export default function Connect() {
           <BookLink className="btn btn-light" />
         </div>
         <p className="quiet-note mt-4 text-ivory-bright">30 minutes, complimentary</p>
-        <p className="copy mt-8 text-sm text-ivory-bright sm:text-base">
-          Or write directly to{" "}
-          <a href={`mailto:${EMAIL}`} className="mail-link inline-block py-2">
-            {EMAIL}
+        <p className="copy mt-8 text-sm text-ivory-bright sm:text-base">Or write directly to</p>
+        <div className="mt-4">
+          <a href={`mailto:${EMAIL}`} className="btn btn-light">
+            <span className="btn-glitter" aria-hidden="true" />
+            <span className="btn-label">{EMAIL}</span>
           </a>
-        </p>
+        </div>
       </div>
     </Section>
   );

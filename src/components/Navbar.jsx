@@ -8,6 +8,19 @@ const links = [
   { href: "#connect", label: "Connect" },
 ];
 
+function NavLink({ href, className, onClick, children }) {
+  return (
+    <a href={href} onClick={onClick} className={`nav-link ${className}`}>
+      <span className="nav-label">
+        {children}
+        <span className="nav-sheen" aria-hidden="true">
+          {children}
+        </span>
+      </span>
+    </a>
+  );
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
@@ -50,9 +63,13 @@ export default function Navbar() {
 
             <nav className="hidden items-center gap-x-7 lg:flex" aria-label="Primary">
               {links.map((link) => (
-                <a key={link.href} href={link.href} className="nav-link inline-flex h-[4.75rem] items-center text-sm">
+                <NavLink
+                  key={link.href}
+                  href={link.href}
+                  className="inline-flex h-[4.75rem] items-center text-sm"
+                >
                   {link.label}
-                </a>
+                </NavLink>
               ))}
             </nav>
 
@@ -74,14 +91,14 @@ export default function Navbar() {
             <div className="mx-auto max-w-6xl">
               <WaveDivider tone="gold" path={3} length="rule" />
               {links.map((link) => (
-                <a
+                <NavLink
                   key={link.href}
                   href={link.href}
                   onClick={close}
-                  className="nav-link block py-3.5 text-base"
+                  className="block py-3.5 text-base"
                 >
                   {link.label}
-                </a>
+                </NavLink>
               ))}
             </div>
           </nav>
