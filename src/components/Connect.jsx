@@ -1,5 +1,6 @@
 import { EMAIL } from "../site.js";
 import BookLink from "./BookLink.jsx";
+import MailLink from "./MailLink.jsx";
 import Section from "./Section.jsx";
 import WaveDivider from "./WaveDivider.jsx";
 
@@ -32,11 +33,14 @@ export default function Connect() {
         <p className="quiet-note mt-4 text-ivory-bright">30 minutes, complimentary</p>
         <p className="copy mt-8 text-sm text-ivory-bright sm:text-base">Or write directly to</p>
         <div className="mt-4">
-          <a href={`mailto:${EMAIL}`} className="btn btn-light">
+          <MailLink className="btn btn-light">
             <span className="btn-glitter" aria-hidden="true" />
             <span className="btn-label">{EMAIL}</span>
-          </a>
+          </MailLink>
         </div>
+        <p className="quiet-note mt-4 text-ivory-bright">
+          My phone number is shared privately once you begin coaching with me.
+        </p>
       </div>
     </Section>
   );

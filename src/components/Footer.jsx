@@ -1,4 +1,5 @@
 import { EMAIL } from "../site.js";
+import MailLink from "./MailLink.jsx";
 import WaveDivider from "./WaveDivider.jsx";
 
 export default function Footer() {
@@ -17,9 +18,7 @@ export default function Footer() {
         <WaveDivider tone="duo" path={2} length="short" />
       </div>
       <p className="copy mt-4 text-sm text-navy">
-        <a href={`mailto:${EMAIL}`} className="mail-link inline-block py-2">
-          {EMAIL}
-        </a>
+        <MailLink className="mail-link inline-block py-2">{EMAIL}</MailLink>
       </p>
       <p className="copy mt-3 text-[0.72rem] tracking-[0.14em] text-navy sm:text-xs">
         © 2026 The Maria Era
