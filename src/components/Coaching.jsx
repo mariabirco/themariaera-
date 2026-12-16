@@ -1,7 +1,7 @@
 import BookLink from "./BookLink.jsx";
 import Reveal from "./Reveal.jsx";
 import Section from "./Section.jsx";
-import { PREMIUM_BOOKING_LABEL } from "../site.js";
+import { FREE_GUIDE_HREF, PREMIUM_BOOKING_LABEL } from "../site.js";
 
 const NAVY = "#14213D";
 
@@ -29,9 +29,10 @@ const offerings = [
     ],
   },
   {
-    title: "The 5W Season",
+    title: "5Ws Method",
     meta: "A shorter guided season",
-    text: "A shorter season built on wake, walk, work, wonder, and wellness, for anyone ready to begin with structure, care, and a calmer gut.",
+    text: "Start with the Return to Center Guide, built on the 5Ws: Wake Up, Walk, Work, Wonder, Wellness.",
+    guide: true,
     points: [
       "The five pillars, practiced in real days",
       "Meals and rhythms chosen for your body",
@@ -86,6 +87,14 @@ export default function Coaching() {
                 {offering.bookingLabel ? (
                   <div className="mt-8 self-start">
                     <BookLink className="btn btn-primary">{offering.bookingLabel}</BookLink>
+                  </div>
+                ) : null}
+                {offering.guide ? (
+                  <div className="mt-8 self-start">
+                    <a href={FREE_GUIDE_HREF} className="btn btn-primary">
+                      <span className="btn-glitter" aria-hidden="true" />
+                      <span className="btn-label">Claim My Free Guide</span>
+                    </a>
                   </div>
                 ) : null}
               </div>
