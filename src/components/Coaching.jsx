@@ -1,6 +1,7 @@
 import BookLink from "./BookLink.jsx";
 import Reveal from "./Reveal.jsx";
 import Section from "./Section.jsx";
+import { PREMIUM_BOOKING_LABEL } from "../site.js";
 
 const NAVY = "#14213D";
 
@@ -18,7 +19,8 @@ const offerings = [
   },
   {
     title: "1:1 Gut Health & Body Transformation Coaching",
-    meta: "Private partnership",
+    meta: "Premium Partnership",
+    bookingLabel: PREMIUM_BOOKING_LABEL,
     text: "Personal coaching shaped around your digestion, your energy, and the five pillars. We go slowly enough for the change to last.",
     points: [
       "A clear picture of what your gut needs",
@@ -79,6 +81,11 @@ export default function Coaching() {
                   <div className="mt-8 flex flex-col items-start gap-4 self-start">
                     <BookLink className="btn btn-primary" />
                     <p className="quiet-note">30 minutes, complimentary</p>
+                  </div>
+                ) : null}
+                {offering.bookingLabel ? (
+                  <div className="mt-8 self-start">
+                    <BookLink className="btn btn-primary">{offering.bookingLabel}</BookLink>
                   </div>
                 ) : null}
               </div>

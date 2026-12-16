@@ -1,5 +1,6 @@
 export const EMAIL = "themariaera@gmail.com";
 export const BOOKING_HREF = "https://calendar.app.google/rxL88J1bPXNSgykJA";
+export const PREMIUM_BOOKING_LABEL = "Book Your VIP Time";
 
 export const MAIL_SUBJECT = "Hello Maria";
 
