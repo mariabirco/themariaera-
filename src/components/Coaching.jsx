@@ -29,8 +29,8 @@ const offerings = [
     ],
   },
   {
-    title: "5Ws Method",
-    meta: "A guided path back to center",
+    title: "5Ws Essentials",
+    meta: "Your map back to yourself",
     text: "Start with the Return to Center Guide, built on the 5Ws: Wake Up, Walk, Work, Wonder, Wellness.",
     guide: true,
     points: [
@@ -68,18 +68,18 @@ export default function Coaching() {
                 <h3 className="section-title mt-5 text-[1.85rem] leading-tight text-navy">{offering.title}</h3>
                 <p className="copy mt-4 text-base text-navy">{offering.text}</p>
                 {offering.featured ? (
-                  <div className="mt-6 flex flex-col items-start gap-4 self-start">
+                  <div className="mt-6 flex flex-col items-center gap-4 self-center text-center">
                     <BookLink className="btn btn-primary" />
                     <p className="quiet-note">30 minutes, complimentary</p>
                   </div>
                 ) : null}
                 {offering.bookingLabel ? (
-                  <div className="mt-6 self-start">
+                  <div className="mt-6 self-center">
                     <BookLink className="btn btn-primary">{offering.bookingLabel}</BookLink>
                   </div>
                 ) : null}
                 {offering.guide ? (
-                  <div className="mt-6 self-start">
+                  <div className="mt-6 self-center">
                     <a href={FREE_GUIDE_HREF} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                       <span className="btn-glitter" aria-hidden="true" />
                       <span className="btn-label">Claim My Free Guide</span>
