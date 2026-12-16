@@ -1,7 +1,7 @@
 import BookLink from "./BookLink.jsx";
 import Reveal from "./Reveal.jsx";
 import Section from "./Section.jsx";
-import { FREE_GUIDE_HREF, PREMIUM_BOOKING_LABEL } from "../site.js";
+import { FREE_GUIDE_HREF, PREMIUM_BOOKING_HREF, PREMIUM_BOOKING_LABEL } from "../site.js";
 
 const NAVY = "#14213D";
 
@@ -75,7 +75,7 @@ export default function Coaching() {
                 ) : null}
                 {offering.bookingLabel ? (
                   <div className="mt-6 self-center">
-                    <BookLink className="btn btn-primary">{offering.bookingLabel}</BookLink>
+                    <BookLink className="btn btn-primary" href={PREMIUM_BOOKING_HREF}>{offering.bookingLabel}</BookLink>
                   </div>
                 ) : null}
                 {offering.guide ? (
