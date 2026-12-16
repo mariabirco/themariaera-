@@ -4,10 +4,10 @@ import Section from "./Section.jsx";
 const IVORY = "#FAF7F2";
 
 const paragraphs = [
-  "I was born and raised in the Philippines. I have lived on my own since age 21.",
-  "I built a career in hospitality, then discovered handling properties through Airbnb, which naturally led into real estate selling and leasing.",
-  "I stay active, moving my body every day. That steady care is the same freedom I want for you.",
-  "There was a moment I chose a different pace. I shifted from high-pressure sales into gut health and body transformation coaching, so people like you can feel at home in your bodies and build a life of real freedom.",
+  "Maria is the name that has always been with me, though for a long time she felt invisible. I am unpacking her now, and painting myself free. Maria is the one becoming.",
+  "Beneath her is Lorseene, my given name, made by combining my mother Lorna's name and my father Senen's. Lorseene is the little girl who walks beside me and shares every step.",
+  "I was born and raised in the Philippines. I moved out of my hometown of Antipolo, Rizal at sixteen and have lived on my own since sixteen. At twenty-one I began in hospitality, then four years in real estate. Now I am shifting from sales into coaching in gut health and body transformation.",
+  "I am building my life around the 5Ws to Freedom: Wake Up, Walk, Work, Wonder, and Wellness. This is the path of my book, How to Claim Your Free Dream Life: Using the 5Ws to Freedom.",
 ];
 
 export default function About() {
@@ -17,7 +17,7 @@ export default function About() {
         <Reveal className="story-heading">
           <p className="eyebrow text-navy">Share Maria's Story</p>
           <h2 className="section-title mt-5 max-w-md text-4xl text-navy sm:text-5xl lg:text-[3.4rem]">
-            The choice that changed my work.
+            A life still becoming.
           </h2>
         </Reveal>
 

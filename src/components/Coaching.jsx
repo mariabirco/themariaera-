@@ -1,6 +1,7 @@
 import BookLink from "./BookLink.jsx";
 import Reveal from "./Reveal.jsx";
 import Section from "./Section.jsx";
+import { FREE_GUIDE_HREF, PREMIUM_BOOKING_HREF, PREMIUM_BOOKING_LABEL } from "../site.js";
 
 const NAVY = "#14213D";
 
@@ -18,7 +19,8 @@ const offerings = [
   },
   {
     title: "1:1 Gut Health & Body Transformation Coaching",
-    meta: "Private partnership",
+    meta: "Premium Partnership",
+    bookingLabel: PREMIUM_BOOKING_LABEL,
     text: "Personal coaching shaped around your digestion, your energy, and the five pillars. We go slowly enough for the change to last.",
     points: [
       "A clear picture of what your gut needs",
@@ -27,9 +29,10 @@ const offerings = [
     ],
   },
   {
-    title: "The 5W Season",
-    meta: "A shorter guided season",
-    text: "A shorter season built on wake, walk, work, wonder, and wellness, for anyone ready to begin with structure, care, and a calmer gut.",
+    title: "5Ws Essentials",
+    meta: "A guided path back to center",
+    text: "Start with the Return to Center Guide, built on the 5Ws: Wake Up, Walk, Work, Wonder, Wellness.",
+    guide: true,
     points: [
       "The five pillars, practiced in real days",
       "Meals and rhythms chosen for your body",
@@ -64,6 +67,26 @@ export default function Coaching() {
                 <p className="pill-label">{offering.meta}</p>
                 <h3 className="section-title mt-5 text-[1.85rem] leading-tight text-navy">{offering.title}</h3>
                 <p className="copy mt-4 text-base text-navy">{offering.text}</p>
+                {offering.featured ? (
+                  <div className="mt-6 flex flex-col items-center gap-4 self-center text-center">
+                    <BookLink className="btn btn-primary" />
+                    <p className="quiet-note">30 minutes, complimentary</p>
+                  </div>
+                ) : null}
+                {offering.bookingLabel ? (
+                  <div className="mt-6 self-center">
+                    <BookLink className="btn btn-primary" href={PREMIUM_BOOKING_HREF}>{offering.bookingLabel}</BookLink>
+                  </div>
+                ) : null}
+                {offering.guide ? (
+                  <div className="mt-6 self-center">
+                    <a href={FREE_GUIDE_HREF} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                      <span className="btn-glitter" aria-hidden="true" />
+                      <span className="btn-label">Claim My Free Guide</span>
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </div>
+                ) : null}
                 <ul className="mt-6 space-y-3">
                   {offering.points.map((point) => (
                     <li key={point} className="copy flex gap-3 text-sm text-navy">
@@ -75,12 +98,6 @@ export default function Coaching() {
                     </li>
                   ))}
                 </ul>
-                {offering.featured ? (
-                  <div className="mt-8 flex flex-col items-start gap-4 self-start">
-                    <BookLink className="btn btn-primary" />
-                    <p className="quiet-note">30 minutes, complimentary</p>
-                  </div>
-                ) : null}
               </div>
             </div>
           </Reveal>
