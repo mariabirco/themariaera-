@@ -8,7 +8,6 @@ const paragraphs = [
   "Beneath her is Lorseene, my given name, made by combining my mother Lorna's name and my father Senen's. Lorseene is the little girl who walks beside me and shares every step.",
   "I was born and raised in the Philippines. I moved out of my hometown of Antipolo, Rizal at sixteen and have lived on my own since sixteen. At twenty-one I began in hospitality, then four years in real estate. Now I am shifting from sales into coaching in gut health and body transformation.",
   "I am building my life around the 5Ws to Freedom: Wake Up, Walk, Work, Wonder, and Wellness. This is the path of my book, How to Claim Your Free Dream Life: Using the 5Ws to Freedom.",
-  "In this season of becoming, I am committing to my health. I am letting go of vaping, practicing intentional fasting, and investing in restoring my smile in 2027.",
 ];
 
 export default function About() {
