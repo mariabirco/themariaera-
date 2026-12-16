@@ -1,7 +1,7 @@
 export const EMAIL = "themariaera@gmail.com";
 export const BOOKING_HREF = "https://calendar.app.google/rxL88J1bPXNSgykJA";
 export const PREMIUM_BOOKING_LABEL = "Secure My Premium Space";
-export const FREE_GUIDE_HREF = "https://drive.google.com/file/d/12c5Ku3y06CKlMdPAQEq_94AIF6xIaHvy/view?usp=sharing";
+export const FREE_GUIDE_HREF = "/return-to-center-guide.pdf";
 
 export const MAIL_SUBJECT = "Hello Maria";
 
