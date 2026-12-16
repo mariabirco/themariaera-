@@ -91,9 +91,10 @@ export default function Coaching() {
                 ) : null}
                 {offering.guide ? (
                   <div className="mt-8 self-start">
-                    <a href={FREE_GUIDE_HREF} className="btn btn-primary">
+                    <a href={FREE_GUIDE_HREF} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                       <span className="btn-glitter" aria-hidden="true" />
                       <span className="btn-label">Claim My Free Guide</span>
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </div>
                 ) : null}
