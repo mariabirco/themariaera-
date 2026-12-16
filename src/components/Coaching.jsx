@@ -30,7 +30,7 @@ const offerings = [
   },
   {
     title: "5Ws Essentials",
-    meta: "Your map back to yourself",
+    meta: "A guided path back to center",
     text: "Start with the Return to Center Guide, built on the 5Ws: Wake Up, Walk, Work, Wonder, Wellness.",
     guide: true,
     points: [
