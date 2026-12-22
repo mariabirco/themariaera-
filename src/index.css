@@ -799,14 +799,26 @@ button:focus-visible {
     line-height: 1.28;
   }
 
-  .life-becoming .paint-word.is-pop {
-    position: relative;
+  .story-closing {
     overflow: visible;
-    padding: 0.08em 0.02em 0.22em;
-    line-height: 1.28;
+    line-height: 1.35;
+    padding: 0.08em 0.06em 0.32em 0;
   }
 
-  .life-becoming .paint-word.is-pop.is-painted::after {
+  .story-closing-text {
+    display: inline;
+    overflow: visible;
+    line-height: 1.35;
+  }
+
+  .paint-word.is-pop {
+    position: relative;
+    overflow: visible;
+    padding: 0.08em 0.02em 0.24em;
+    line-height: 1.35;
+  }
+
+  .paint-word.is-pop.is-painted::after {
     content: "";
     position: absolute;
     left: 50%;
@@ -1347,14 +1359,14 @@ button:focus-visible {
   animation: story-word-in 0.68s ease both;
 }
 
-.js .life-becoming .paint-word.is-pop {
+.js .paint-word.is-pop {
   opacity: 0;
   filter: none;
   clip-path: none;
   transform: scale(0.74) translateY(8px);
 }
 
-.js .life-becoming .paint-word.is-pop.is-painted {
+.js .paint-word.is-pop.is-painted {
   animation: life-word-pop 0.78s cubic-bezier(0.22, 1.15, 0.36, 1) both;
 }
 
@@ -1562,8 +1574,8 @@ button:focus-visible {
 
   .js .paint-word,
   .js .paint-word.is-painted,
-  .js .life-becoming .paint-word.is-pop,
-  .js .life-becoming .paint-word.is-pop.is-painted {
+  .js .paint-word.is-pop,
+  .js .paint-word.is-pop.is-painted {
     opacity: 1;
     filter: none;
     transform: none;
@@ -1572,7 +1584,7 @@ button:focus-visible {
     animation: none;
   }
 
-  .life-becoming .paint-word.is-pop.is-painted::after {
+  .paint-word.is-pop.is-painted::after {
     animation: none;
     opacity: 0;
   }

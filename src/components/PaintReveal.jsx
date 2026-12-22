@@ -147,7 +147,7 @@ export default function PaintReveal({
   );
 }
 
-export function StoryNarrative({ paragraphs, insertAfter = -1, insert = null }) {
+export function StoryNarrative({ paragraphs, closingLine = "", insertAfter = -1, insert = null }) {
   const ref = useRef(null);
   const reduceMotion = usePrefersReducedMotion();
 
@@ -282,6 +282,11 @@ export function StoryNarrative({ paragraphs, insertAfter = -1, insert = null }) 
             </div>
           ))}
       </div>
+      {closingLine ? (
+        <p className="lede story-closing mt-10 max-w-md">
+          <PaintReveal as="span" className="story-closing-text" text={closingLine} pace="heading" delay={160} />
+        </p>
+      ) : null}
     </div>
   );
 }

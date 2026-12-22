@@ -65,6 +65,7 @@ export default function About() {
         <div className="story-body">
           <StoryNarrative
             paragraphs={paragraphs}
+            closingLine="Picture yourself in your peaceful home."
             insertAfter={1}
             insert={
               <Reveal className="story-lorseene-wrap">
