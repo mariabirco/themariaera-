@@ -70,6 +70,7 @@ export default function PaintReveal({
   slowMs = 460,
   storyMs = 118,
   headingMs = 240,
+  enabled = true,
 }) {
   const ref = useRef(null);
   const wordCount = useMemo(() => countWords(text), [text]);
@@ -79,6 +80,11 @@ export default function PaintReveal({
   useEffect(() => {
     if (reduceMotion || prefersReducedMotion()) {
       setPainted(wordCount);
+      return undefined;
+    }
+
+    if (!enabled) {
+      setPainted(0);
       return undefined;
     }
 
@@ -132,7 +138,7 @@ export default function PaintReveal({
       observer.disconnect();
       window.clearTimeout(timer);
     };
-  }, [delay, headingMs, pace, reduceMotion, slowCount, slowMs, storyMs, wordCount]);
+  }, [delay, enabled, headingMs, pace, reduceMotion, slowCount, slowMs, storyMs, wordCount]);
 
   return (
     <Tag ref={ref} className={`paint-reveal ${className}`.trim()}>
@@ -168,6 +174,20 @@ export function StoryNarrative({ paragraphs, closingLine = "", insertAfter = -1,
   const wordCount = storyWords.length;
 
   const [painted, setPainted] = useState(0);
+  const [closingReady, setClosingReady] = useState(false);
+
+  useEffect(() => {
+    if (painted < wordCount) {
+      setClosingReady(false);
+      return undefined;
+    }
+    if (reduceMotion || prefersReducedMotion()) {
+      setClosingReady(true);
+      return undefined;
+    }
+    const timer = window.setTimeout(() => setClosingReady(true), 700);
+    return () => window.clearTimeout(timer);
+  }, [painted, reduceMotion, wordCount]);
 
   useEffect(() => {
     if (reduceMotion || prefersReducedMotion()) {
@@ -184,7 +204,7 @@ export function StoryNarrative({ paragraphs, closingLine = "", insertAfter = -1,
     let nextIndex = 0;
 
     const syncScroll = () => {
-      const words = node.querySelectorAll(".paint-word");
+      const words = node.querySelectorAll(".story-block .paint-word");
       let passed = 0;
       words.forEach((word, index) => {
         if (word.getBoundingClientRect().bottom < 88) passed = index + 1;
@@ -196,7 +216,7 @@ export function StoryNarrative({ paragraphs, closingLine = "", insertAfter = -1,
     };
 
     const nextWordInView = () => {
-      const words = node.querySelectorAll(".paint-word");
+      const words = node.querySelectorAll(".story-block .paint-word");
       const next = words[nextIndex];
       if (!next) return false;
       const view = window.innerHeight || 1;
@@ -284,7 +304,14 @@ export function StoryNarrative({ paragraphs, closingLine = "", insertAfter = -1,
       </div>
       {closingLine ? (
         <p className="lede story-closing mt-10 max-w-md">
-          <PaintReveal as="span" className="story-closing-text" text={closingLine} pace="heading" delay={160} />
+          <PaintReveal
+            as="span"
+            className="story-closing-text"
+            text={closingLine}
+            pace="heading"
+            delay={160}
+            enabled={closingReady}
+          />
         </p>
       ) : null}
     </div>
