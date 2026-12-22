@@ -61,7 +61,7 @@ export default function PaintReveal({
   slowCount = 0,
   slowMs = 460,
   storyMs = 118,
-  headingMs = 320,
+  headingMs = 400,
 }) {
   const ref = useRef(null);
   const wordCount = useMemo(() => countWords(text), [text]);
@@ -175,9 +175,9 @@ export function StoryNarrative({ paragraphs, openingLine, closingLine, insertAft
   );
 
   const intervalFor = (index) => {
-    if (index < countWords(openingLine)) return 500;
-    if (index >= wordCount - countWords(closingLine)) return 280;
-    return 108;
+    if (index < countWords(openingLine)) return 580;
+    if (index >= wordCount - countWords(closingLine)) return 340;
+    return 132;
   };
 
   const [painted, setPainted] = useState(0);

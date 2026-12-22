@@ -36,10 +36,14 @@ export default function About() {
           <Reveal>
             <p className="eyebrow text-navy">Share Maria's Story</p>
           </Reveal>
-          <h2 className="section-title life-becoming mt-5 max-w-md text-4xl text-navy sm:text-5xl lg:text-[3.4rem]">
+          <h2 className="section-title life-becoming mt-5 max-w-md text-[2.05rem] text-navy sm:text-[2.55rem] lg:text-[3.05rem]">
             <span className="life-becoming-glow" aria-hidden="true" />
-            <span className="life-becoming-shimmer" aria-hidden="true" />
+            <span className="life-becoming-stardust" aria-hidden="true" />
             <span className="life-becoming-sparkles" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
               <span />
               <span />
               <span />
