@@ -31,7 +31,7 @@ function JourneyFrame({ src, alt, caption, variant, width, height }) {
 export default function About() {
   return (
     <Section id="story" className="band-bright" edgeFill={IVORY} edgeVariant={2}>
-      <div className="story-layout has-journey">
+      <div className="story-layout">
         <div className="story-heading">
           <Reveal>
             <p className="eyebrow text-navy">Share Maria's Story</p>
@@ -51,26 +51,15 @@ export default function About() {
           </h2>
         </div>
 
-        <Reveal className="story-frames" delay={80}>
-          <div className="journey-pair">
-            <JourneyFrame
-              src="/images/maria-childhood-lorseene.jpg"
-              alt="Lorseene, age 7, standing on a Philippine street"
-              caption="Lorseene, age 7"
-              variant="childhood"
-              width="1500"
-              height="2667"
-            />
-            <div className="journey-thread" aria-hidden="true" />
-            <JourneyFrame
-              src="/images/maria-bixby-conservatory.jpg"
-              alt="Maria Birco today in a sunlit conservatory, holding her Pomeranian Bixby"
-              caption="Maria today, with Bixby"
-              variant="present"
-              width="1500"
-              height="2014"
-            />
-          </div>
+        <Reveal className="story-portrait" delay={80}>
+          <JourneyFrame
+            src="/images/maria-bixby-conservatory.jpg"
+            alt="Maria Birco today in a sunlit conservatory, holding her Pomeranian Bixby"
+            caption="Maria today, with Bixby"
+            variant="present"
+            width="1500"
+            height="2014"
+          />
         </Reveal>
 
         <div className="story-body">
@@ -78,6 +67,26 @@ export default function About() {
             paragraphs={paragraphs}
             openingLine={OPENING_LINE}
             closingLine="Picture yourself in your peaceful home."
+            insertAfter={1}
+            insert={
+              <Reveal className="story-lorseene-wrap">
+                <figure className="portrait portrait-childhood story-lorseene">
+                  <div className="portrait-halo" aria-hidden="true" />
+                  <div className="portrait-arch">
+                    <img
+                      src="/images/maria-childhood-lorseene.jpg"
+                      alt="Lorseene, age 7, standing on a Philippine street"
+                      width="1500"
+                      height="2667"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption>
+                    <span className="portrait-caption">Lorseene, age 7</span>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            }
           />
         </div>
       </div>

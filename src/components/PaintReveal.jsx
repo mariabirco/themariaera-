@@ -133,7 +133,7 @@ export default function PaintReveal({
   );
 }
 
-export function StoryNarrative({ paragraphs, openingLine, closingLine }) {
+export function StoryNarrative({ paragraphs, openingLine, closingLine, insertAfter = -1, insert = null }) {
   const ref = useRef(null);
   const reduceMotion = usePrefersReducedMotion();
   const openingRest = paragraphs[0].slice(openingLine.length).trimStart();
@@ -271,20 +271,23 @@ export function StoryNarrative({ paragraphs, openingLine, closingLine }) {
         {blocks
           .filter((block) => block.kind === "p")
           .map((block, blockIndex) => (
-            <p key={`story-p-${blockIndex}`}>
-              {block.segments.map((segment, segmentIndex) => (
-                <span key={`story-seg-${blockIndex}-${segmentIndex}`} className={segment.pace === "opening" ? "paint-opening" : undefined}>
-                  {segmentIndex > 0 ? " " : null}
-                  <PaintedWords
-                    text={segment.text}
-                    startIndex={segment.startIndex}
-                    painted={painted}
-                    reduceMotion={reduceMotion}
-                    slowCount={segment.slowCount}
-                  />
-                </span>
-              ))}
-            </p>
+            <div key={`story-block-${blockIndex}`} className="story-block">
+              <p>
+                {block.segments.map((segment, segmentIndex) => (
+                  <span key={`story-seg-${blockIndex}-${segmentIndex}`} className={segment.pace === "opening" ? "paint-opening" : undefined}>
+                    {segmentIndex > 0 ? " " : null}
+                    <PaintedWords
+                      text={segment.text}
+                      startIndex={segment.startIndex}
+                      painted={painted}
+                      reduceMotion={reduceMotion}
+                      slowCount={segment.slowCount}
+                    />
+                  </span>
+                ))}
+              </p>
+              {blockIndex === insertAfter ? insert : null}
+            </div>
           ))}
       </div>
       {blocks
