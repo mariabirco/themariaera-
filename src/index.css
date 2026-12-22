@@ -602,6 +602,36 @@ button:focus-visible {
     padding: 2.75rem 0.35rem 3.15rem;
   }
 
+  .story-lorseene-birth {
+    overflow: visible;
+  }
+
+  .story-lorseene-birth .story-lorseene-wrap {
+    opacity: 0;
+    transform: scale(0.9);
+    transform-origin: center center;
+    pointer-events: none;
+  }
+
+  .story-lorseene-birth.is-born .story-lorseene-wrap {
+    pointer-events: auto;
+    animation: lorseene-birth 1.45s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+  }
+
+  .story-lorseene-birth.is-born .portrait-halo {
+    animation: lorseene-halo 1.55s ease both;
+  }
+
+  .story-lorseene-birth.is-born .story-lorseene {
+    animation: lorseene-radiance 1.55s ease both;
+  }
+
+  html:not(.js) .story-lorseene-birth .story-lorseene-wrap {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
   .portrait-childhood,
   .story-lorseene {
     width: min(100%, 22.5rem);
@@ -1448,6 +1478,51 @@ button:focus-visible {
   }
 }
 
+@keyframes lorseene-birth {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lorseene-halo {
+  0% {
+    opacity: 0.18;
+    transform: scale(0.92);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+}
+
+@keyframes lorseene-radiance {
+  0% {
+    box-shadow:
+      inset 0 0 0 1px rgba(201, 168, 106, 0.58),
+      0 14px 32px rgba(20, 33, 61, 0.06);
+  }
+  40% {
+    box-shadow:
+      inset 0 0 0 1px rgba(232, 213, 168, 0.82),
+      0 0 34px rgba(232, 213, 168, 0.46),
+      0 18px 42px rgba(201, 168, 106, 0.22);
+  }
+  100% {
+    box-shadow:
+      inset 0 0 0 1px rgba(201, 168, 106, 0.58),
+      0 14px 32px rgba(20, 33, 61, 0.06);
+  }
+}
+
 @keyframes story-word-in {
   0% {
     opacity: 0;
@@ -1647,5 +1722,15 @@ button:focus-visible {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .story-lorseene-birth .story-lorseene-wrap,
+  .story-lorseene-birth.is-born .story-lorseene-wrap,
+  .story-lorseene-birth.is-born .story-lorseene,
+  .story-lorseene-birth.is-born .portrait-halo {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    pointer-events: auto;
   }
 }

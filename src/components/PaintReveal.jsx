@@ -175,6 +175,12 @@ export function StoryNarrative({ paragraphs, closingLine = "", insertAfter = -1,
 
   const [painted, setPainted] = useState(0);
   const [closingReady, setClosingReady] = useState(false);
+  const [portraitReady, setPortraitReady] = useState(false);
+
+  const portraitAfterWord = useMemo(() => {
+    if (insertAfter < 0) return 0;
+    return paragraphs.slice(0, insertAfter + 1).reduce((sum, text) => sum + countWords(text), 0);
+  }, [insertAfter, paragraphs]);
 
   useEffect(() => {
     if (painted < wordCount) {
@@ -188,6 +194,23 @@ export function StoryNarrative({ paragraphs, closingLine = "", insertAfter = -1,
     const timer = window.setTimeout(() => setClosingReady(true), 700);
     return () => window.clearTimeout(timer);
   }, [painted, reduceMotion, wordCount]);
+
+  useEffect(() => {
+    if (!insert || portraitAfterWord <= 0) {
+      setPortraitReady(false);
+      return undefined;
+    }
+    if (painted < portraitAfterWord) {
+      setPortraitReady(false);
+      return undefined;
+    }
+    if (reduceMotion || prefersReducedMotion()) {
+      setPortraitReady(true);
+      return undefined;
+    }
+    const timer = window.setTimeout(() => setPortraitReady(true), 700);
+    return () => window.clearTimeout(timer);
+  }, [insert, painted, portraitAfterWord, reduceMotion]);
 
   useEffect(() => {
     if (reduceMotion || prefersReducedMotion()) {
@@ -298,7 +321,14 @@ export function StoryNarrative({ paragraphs, closingLine = "", insertAfter = -1,
                   </span>
                 ))}
               </p>
-              {blockIndex === insertAfter ? insert : null}
+              {blockIndex === insertAfter && insert ? (
+                <div
+                  className={`story-lorseene-birth${portraitReady ? " is-born" : ""}`}
+                  aria-hidden={portraitReady ? undefined : true}
+                >
+                  {insert}
+                </div>
+              ) : null}
             </div>
           ))}
       </div>

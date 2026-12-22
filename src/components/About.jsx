@@ -70,7 +70,7 @@ export default function About() {
             closingLine="Picture yourself in your peaceful home."
             insertAfter={1}
             insert={
-              <Reveal className="story-lorseene-wrap">
+              <div className="story-lorseene-wrap">
                 <figure className="portrait portrait-childhood story-lorseene">
                   <div className="portrait-halo" aria-hidden="true" />
                   <div className="portrait-arch">
@@ -86,7 +86,7 @@ export default function About() {
                     <span className="portrait-caption">Lorseene, age 7</span>
                   </figcaption>
                 </figure>
-              </Reveal>
+              </div>
             }
           />
         </div>
