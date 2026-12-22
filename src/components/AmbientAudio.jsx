@@ -270,7 +270,7 @@ export default function AmbientAudio() {
 
   return (
     <>
-      <audio ref={audioRef} loop preload="metadata" playsInline src="/audio/ambient-jazz.mp3" />
+      <audio ref={audioRef} loop preload="metadata" playsInline src="/audio/apero-hour.mp3" />
       <button
         type="button"
         data-ambient-toggle=""
