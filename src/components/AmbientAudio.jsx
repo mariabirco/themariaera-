@@ -26,102 +26,192 @@ function fromToggle(event) {
   return Boolean(event?.target?.closest?.("[data-ambient-toggle]"));
 }
 
+function clampVolume(value) {
+  return Math.min(1, Math.max(0, value));
+}
+
 export default function AmbientAudio() {
   const audioRef = useRef(null);
-  const fadeRef = useRef(0);
-  const playingRef = useRef(false);
-  const [playing, setPlaying] = useState(false);
-
-  const setPlayingState = (next) => {
-    playingRef.current = next;
-    setPlaying(next);
-  };
-
-  const cancelFade = () => {
-    if (fadeRef.current) {
-      window.cancelAnimationFrame(fadeRef.current);
-      fadeRef.current = 0;
-    }
-  };
-
-  const fadeTo = (audio, target, duration, onDone) => {
-    cancelFade();
-    const start = audio.volume;
-    const started = performance.now();
-
-    const tick = (now) => {
-      const progress = Math.min(1, Math.max(0, (now - started) / duration));
-      const nextVolume = start + (target - start) * progress;
-      audio.volume = Math.min(1, Math.max(0, nextVolume));
-      if (progress < 1) {
-        fadeRef.current = window.requestAnimationFrame(tick);
-        return;
-      }
-      fadeRef.current = 0;
-      onDone?.();
-    };
-
-    fadeRef.current = window.requestAnimationFrame(tick);
-  };
-
-  const startPlayback = async (duration) => {
-    const audio = audioRef.current;
-    if (!audio) return false;
-
-    audio.volume = 0;
-    try {
-      await audio.play();
-      setPlayingState(true);
-      fadeTo(audio, TARGET_VOLUME, duration);
-      return true;
-    } catch {
-      setPlayingState(false);
-      return false;
-    }
-  };
+  const fadeFrameRef = useRef(0);
+  const fadeGenRef = useRef(0);
+  const userPausedRef = useRef(readPreference() === "muted");
+  const unlockArmedRef = useRef(false);
+  const resumeLockRef = useRef(false);
+  const startPlaybackRef = useRef(async () => false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return undefined;
 
-    if (readPreference() === "muted") {
-      audio.pause();
-      audio.volume = 0;
-      setPlayingState(false);
-      return undefined;
-    }
-
     let cancelled = false;
-    let armed = false;
 
-    const disarm = () => {
-      if (!armed) return;
-      armed = false;
+    const setVolume = (value) => {
+      try {
+        audio.volume = clampVolume(value);
+      } catch {
+        // Some mobile browsers treat volume as read-only.
+      }
+    };
+
+    const readVolume = () => {
+      try {
+        return clampVolume(audio.volume);
+      } catch {
+        return TARGET_VOLUME;
+      }
+    };
+
+    const syncPlaying = () => {
+      setIsPlaying(!audio.paused && !audio.ended);
+    };
+
+    const cancelFade = () => {
+      fadeGenRef.current += 1;
+      if (fadeFrameRef.current) {
+        window.cancelAnimationFrame(fadeFrameRef.current);
+        fadeFrameRef.current = 0;
+      }
+    };
+
+    const fadeTo = (target, duration, onDone) => {
+      cancelFade();
+      const gen = fadeGenRef.current;
+      const start = readVolume();
+      const started = performance.now();
+
+      const tick = (now) => {
+        if (cancelled || gen !== fadeGenRef.current) return;
+        const progress = Math.min(1, Math.max(0, (now - started) / duration));
+        setVolume(start + (target - start) * progress);
+        if (progress < 1) {
+          fadeFrameRef.current = window.requestAnimationFrame(tick);
+          return;
+        }
+        fadeFrameRef.current = 0;
+        onDone?.();
+      };
+
+      fadeFrameRef.current = window.requestAnimationFrame(tick);
+    };
+
+    const disarmUnlock = () => {
+      if (!unlockArmedRef.current) return;
+      unlockArmedRef.current = false;
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("keydown", unlock);
     };
 
-    const unlock = (event) => {
-      if (cancelled || fromToggle(event) || playingRef.current) return;
-      disarm();
-      startPlayback(AUTO_FADE_MS);
-    };
-
-    const arm = () => {
-      if (armed || cancelled) return;
-      armed = true;
+    const armUnlock = () => {
+      if (cancelled || unlockArmedRef.current || userPausedRef.current) return;
+      unlockArmedRef.current = true;
       window.addEventListener("pointerdown", unlock, { passive: true });
       window.addEventListener("keydown", unlock, { passive: true });
     };
 
-    startPlayback(AUTO_FADE_MS).then((started) => {
-      if (!started && !cancelled) arm();
-    });
+    const startPlayback = async (fadeMs, { resetVolume = true } = {}) => {
+      if (cancelled || userPausedRef.current) return false;
+      cancelFade();
+      if (resetVolume) setVolume(0);
+      try {
+        await audio.play();
+        if (cancelled || userPausedRef.current) {
+          audio.pause();
+          syncPlaying();
+          return false;
+        }
+        disarmUnlock();
+        fadeTo(TARGET_VOLUME, fadeMs);
+        syncPlaying();
+        return true;
+      } catch {
+        syncPlaying();
+        if (!userPausedRef.current) armUnlock();
+        return false;
+      }
+    };
+
+    startPlaybackRef.current = startPlayback;
+
+    const resumeIfNeeded = () => {
+      if (cancelled || userPausedRef.current || document.hidden || resumeLockRef.current) return;
+      if (!audio.paused && !audio.ended) {
+        if (readVolume() < TARGET_VOLUME - 0.01) fadeTo(TARGET_VOLUME, TOGGLE_FADE_IN_MS);
+        return;
+      }
+      resumeLockRef.current = true;
+      startPlayback(TOGGLE_FADE_IN_MS, { resetVolume: audio.currentTime < 0.05 }).finally(() => {
+        resumeLockRef.current = false;
+      });
+    };
+
+    function unlock(event) {
+      if (cancelled || fromToggle(event) || userPausedRef.current) return;
+      if (!audio.paused && !audio.ended) {
+        disarmUnlock();
+        return;
+      }
+      startPlayback(AUTO_FADE_MS);
+    }
+
+    const onPlay = () => {
+      syncPlaying();
+    };
+
+    const onPause = () => {
+      syncPlaying();
+      if (!userPausedRef.current && !document.hidden) resumeIfNeeded();
+    };
+
+    const onEnded = () => {
+      syncPlaying();
+      if (userPausedRef.current) return;
+      try {
+        audio.currentTime = 0;
+      } catch {
+        // Ignore seek failures and still try to restart.
+      }
+      startPlayback(TOGGLE_FADE_IN_MS, { resetVolume: false });
+    };
+
+    const onError = () => {
+      syncPlaying();
+    };
+
+    const onVisibility = () => {
+      if (!document.hidden) resumeIfNeeded();
+    };
+
+    audio.addEventListener("play", onPlay);
+    audio.addEventListener("playing", onPlay);
+    audio.addEventListener("pause", onPause);
+    audio.addEventListener("ended", onEnded);
+    audio.addEventListener("error", onError);
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pageshow", onVisibility);
+
+    if (userPausedRef.current) {
+      cancelFade();
+      setVolume(0);
+      audio.pause();
+      syncPlaying();
+    } else {
+      startPlayback(AUTO_FADE_MS).then((started) => {
+        if (!started && !cancelled) armUnlock();
+      });
+    }
 
     return () => {
       cancelled = true;
-      disarm();
+      disarmUnlock();
       cancelFade();
+      audio.removeEventListener("play", onPlay);
+      audio.removeEventListener("playing", onPlay);
+      audio.removeEventListener("pause", onPause);
+      audio.removeEventListener("ended", onEnded);
+      audio.removeEventListener("error", onError);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pageshow", onVisibility);
       audio.pause();
     };
   }, []);
@@ -130,17 +220,52 @@ export default function AmbientAudio() {
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (playingRef.current && !audio.paused) {
+    if (!audio.paused && !audio.ended) {
+      userPausedRef.current = true;
       writePreference("muted");
-      fadeTo(audio, 0, FADE_OUT_MS, () => {
+      const fadeOutThenPause = () => {
         audio.pause();
-        setPlayingState(false);
-      });
+        setIsPlaying(false);
+      };
+
+      fadeGenRef.current += 1;
+      if (fadeFrameRef.current) {
+        window.cancelAnimationFrame(fadeFrameRef.current);
+        fadeFrameRef.current = 0;
+      }
+
+      const gen = fadeGenRef.current;
+      let start = TARGET_VOLUME;
+      try {
+        start = clampVolume(audio.volume);
+      } catch {
+        start = TARGET_VOLUME;
+      }
+      const started = performance.now();
+
+      const tick = (now) => {
+        if (gen !== fadeGenRef.current) return;
+        const progress = Math.min(1, Math.max(0, (now - started) / FADE_OUT_MS));
+        try {
+          audio.volume = clampVolume(start + (0 - start) * progress);
+        } catch {
+          // Volume may be read-only; still pause after the fade window.
+        }
+        if (progress < 1) {
+          fadeFrameRef.current = window.requestAnimationFrame(tick);
+          return;
+        }
+        fadeFrameRef.current = 0;
+        fadeOutThenPause();
+      };
+
+      fadeFrameRef.current = window.requestAnimationFrame(tick);
       return;
     }
 
+    userPausedRef.current = false;
     writePreference("playing");
-    await startPlayback(TOGGLE_FADE_IN_MS);
+    await startPlaybackRef.current(TOGGLE_FADE_IN_MS);
   };
 
   return (
@@ -149,12 +274,12 @@ export default function AmbientAudio() {
       <button
         type="button"
         data-ambient-toggle=""
-        className="ambient-toggle"
-        aria-label={playing ? "Pause ambient jazz" : "Play ambient jazz"}
-        aria-pressed={playing}
+        className={`ambient-toggle${isPlaying ? " is-playing" : ""}`}
+        aria-label={isPlaying ? "Pause ambient jazz" : "Play ambient jazz"}
+        aria-pressed={isPlaying}
         onClick={toggle}
       >
-        <span className={`ambient-wave${playing ? " is-playing" : ""}`} aria-hidden="true">
+        <span className={`ambient-wave${isPlaying ? " is-playing" : ""}`} aria-hidden="true">
           <span />
           <span />
           <span />

@@ -26,7 +26,7 @@ function usePrefersReducedMotion() {
   return reduceMotion;
 }
 
-function PaintedWords({ text, startIndex = 0, painted, reduceMotion, slowCount = 0 }) {
+function PaintedWords({ text, startIndex = 0, painted, reduceMotion, slowCount = 0, pop = false }) {
   const tokens = useMemo(() => tokenize(text), [text]);
   let wordIndex = 0;
 
@@ -44,7 +44,7 @@ function PaintedWords({ text, startIndex = 0, painted, reduceMotion, slowCount =
     return (
       <span
         key={`word-${index}`}
-        className={`paint-word${shown ? " is-painted" : ""}${slow ? " is-slow" : ""}`}
+        className={`paint-word${pop ? " is-pop" : ""}${shown ? " is-painted" : ""}${slow ? " is-slow" : ""}`}
       >
         {part}
       </span>
@@ -61,7 +61,7 @@ export default function PaintReveal({
   slowCount = 0,
   slowMs = 460,
   storyMs = 118,
-  headingMs = 400,
+  headingMs = 240,
 }) {
   const ref = useRef(null);
   const wordCount = useMemo(() => countWords(text), [text]);
@@ -128,7 +128,13 @@ export default function PaintReveal({
 
   return (
     <Tag ref={ref} className={`paint-reveal ${className}`.trim()}>
-      <PaintedWords text={text} painted={painted} reduceMotion={reduceMotion} slowCount={slowCount} />
+      <PaintedWords
+        text={text}
+        painted={painted}
+        reduceMotion={reduceMotion}
+        slowCount={slowCount}
+        pop={pace === "heading"}
+      />
     </Tag>
   );
 }
