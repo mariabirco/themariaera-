@@ -8,6 +8,14 @@ function countWords(text) {
   return text.split(/\s+/).filter(Boolean).length;
 }
 
+function wordsOf(text) {
+  return text.split(/\s+/).filter(Boolean);
+}
+
+function delayAfterWord(word) {
+  return /[.?!]["')\]]*$/.test(word) ? 130 : 60;
+}
+
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
@@ -139,52 +147,25 @@ export default function PaintReveal({
   );
 }
 
-export function StoryNarrative({ paragraphs, openingLine, closingLine, insertAfter = -1, insert = null }) {
+export function StoryNarrative({ paragraphs, insertAfter = -1, insert = null }) {
   const ref = useRef(null);
   const reduceMotion = usePrefersReducedMotion();
-  const openingRest = paragraphs[0].slice(openingLine.length).trimStart();
 
   const blocks = useMemo(() => {
-    const items = [
-      {
-        kind: "p",
-        segments: [
-          { text: openingLine, slowCount: countWords(openingLine), pace: "opening" },
-          { text: openingRest, slowCount: 0, pace: "story" },
-        ],
-      },
-      ...paragraphs.slice(1).map((text) => ({
-        kind: "p",
-        segments: [{ text, slowCount: 0, pace: "story" }],
-      })),
-      {
-        kind: "lede",
-        segments: [{ text: closingLine, slowCount: 0, pace: "heading" }],
-      },
-    ];
-
     let cursor = 0;
-    return items.map((block) => ({
-      ...block,
-      segments: block.segments.map((segment) => {
-        const startIndex = cursor;
-        const words = countWords(segment.text);
-        cursor += words;
-        return { ...segment, startIndex, words };
-      }),
-    }));
-  }, [closingLine, openingLine, openingRest, paragraphs]);
+    return paragraphs.map((text) => {
+      const startIndex = cursor;
+      const words = countWords(text);
+      cursor += words;
+      return {
+        kind: "p",
+        segments: [{ text, startIndex, words, slowCount: 0 }],
+      };
+    });
+  }, [paragraphs]);
 
-  const wordCount = useMemo(
-    () => blocks.reduce((sum, block) => sum + block.segments.reduce((inner, segment) => inner + segment.words, 0), 0),
-    [blocks],
-  );
-
-  const intervalFor = (index) => {
-    if (index < countWords(openingLine)) return 580;
-    if (index >= wordCount - countWords(closingLine)) return 340;
-    return 132;
-  };
+  const storyWords = useMemo(() => paragraphs.flatMap((text) => wordsOf(text)), [paragraphs]);
+  const wordCount = storyWords.length;
 
   const [painted, setPainted] = useState(0);
 
@@ -201,19 +182,12 @@ export function StoryNarrative({ paragraphs, openingLine, closingLine, insertAft
     let started = false;
     let timer = 0;
     let nextIndex = 0;
-    let inViewFloor = 0;
-    const openingCount = countWords(openingLine);
 
-    const updateInViewFloor = () => {
+    const syncScroll = () => {
       const words = node.querySelectorAll(".paint-word");
-      const view = window.innerHeight || 1;
       let passed = 0;
       words.forEach((word, index) => {
-        const top = word.getBoundingClientRect().top;
-        if (top < 96) passed = index + 1;
-        if (top < view * 0.92) {
-          inViewFloor = Math.max(inViewFloor, index + 1);
-        }
+        if (word.getBoundingClientRect().bottom < 88) passed = index + 1;
       });
       if (passed > nextIndex) {
         nextIndex = passed;
@@ -221,23 +195,35 @@ export function StoryNarrative({ paragraphs, openingLine, closingLine, insertAft
       }
     };
 
+    const nextWordInView = () => {
+      const words = node.querySelectorAll(".paint-word");
+      const next = words[nextIndex];
+      if (!next) return false;
+      const view = window.innerHeight || 1;
+      return next.getBoundingClientRect().top < view * 0.9;
+    };
+
     const paintNext = () => {
       if (cancelled) return;
-      updateInViewFloor();
-      const catchingUp = nextIndex >= openingCount && nextIndex < inViewFloor;
-      const step = catchingUp ? 4 : 1;
-      nextIndex = Math.min(wordCount, nextIndex + step);
+      syncScroll();
+      if (nextIndex >= wordCount) return;
+      if (!nextWordInView()) {
+        timer = window.setTimeout(paintNext, 80);
+        return;
+      }
+      const revealed = storyWords[nextIndex];
+      nextIndex += 1;
       setPainted((current) => Math.max(current, nextIndex));
       if (nextIndex < wordCount) {
-        timer = window.setTimeout(paintNext, catchingUp ? 34 : intervalFor(nextIndex));
+        timer = window.setTimeout(paintNext, delayAfterWord(revealed));
       }
     };
 
     const start = () => {
       if (started || cancelled) return;
       started = true;
-      updateInViewFloor();
-      timer = window.setTimeout(paintNext, 520);
+      syncScroll();
+      timer = window.setTimeout(paintNext, 180);
     };
 
     const observer = new IntersectionObserver(
@@ -258,7 +244,7 @@ export function StoryNarrative({ paragraphs, openingLine, closingLine, insertAft
 
     const onScroll = () => {
       if (!started) return;
-      updateInViewFloor();
+      syncScroll();
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -269,7 +255,7 @@ export function StoryNarrative({ paragraphs, openingLine, closingLine, insertAft
       window.removeEventListener("scroll", onScroll);
       window.clearTimeout(timer);
     };
-  }, [closingLine, openingLine, reduceMotion, wordCount]);
+  }, [reduceMotion, storyWords, wordCount]);
 
   return (
     <div ref={ref} className="story-narrative">
@@ -280,7 +266,7 @@ export function StoryNarrative({ paragraphs, openingLine, closingLine, insertAft
             <div key={`story-block-${blockIndex}`} className="story-block">
               <p>
                 {block.segments.map((segment, segmentIndex) => (
-                  <span key={`story-seg-${blockIndex}-${segmentIndex}`} className={segment.pace === "opening" ? "paint-opening" : undefined}>
+                  <span key={`story-seg-${blockIndex}-${segmentIndex}`}>
                     {segmentIndex > 0 ? " " : null}
                     <PaintedWords
                       text={segment.text}
@@ -296,18 +282,6 @@ export function StoryNarrative({ paragraphs, openingLine, closingLine, insertAft
             </div>
           ))}
       </div>
-      {blocks
-        .filter((block) => block.kind === "lede")
-        .map((block) => (
-          <p key="story-lede" className="lede mt-8 max-w-md">
-            <PaintedWords
-              text={block.segments[0].text}
-              startIndex={block.segments[0].startIndex}
-              painted={painted}
-              reduceMotion={reduceMotion}
-            />
-          </p>
-        ))}
     </div>
   );
 }
