@@ -1,24 +1,35 @@
 import { useEffect, useRef, useState } from "react";
 
-const STORAGE_KEY = "themariaera_ambient_music";
+const SESSION_KEY = "themariaera_ambient_music";
+const LEGACY_KEY = "themariaera_ambient_music";
 const TARGET_VOLUME = 0.22;
 const AUTO_FADE_MS = 2500;
 const TOGGLE_FADE_IN_MS = 1500;
 const FADE_OUT_MS = 600;
+const UNLOCK_EVENTS = ["click", "touchend", "keydown"];
+const UNLOCK_OPTIONS = { capture: true };
 
-function readPreference() {
+function readSessionPause() {
   try {
-    return window.localStorage.getItem(STORAGE_KEY);
+    return window.sessionStorage.getItem(SESSION_KEY) === "muted";
   } catch {
-    return null;
+    return false;
   }
 }
 
-function writePreference(value) {
+function writeSessionPreference(value) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, value);
+    window.sessionStorage.setItem(SESSION_KEY, value);
   } catch {
     // Ignore storage failures and keep playback local to the visit.
+  }
+}
+
+function clearLegacyPreference() {
+  try {
+    window.localStorage.removeItem(LEGACY_KEY);
+  } catch {
+    // A prior visit must not be able to block the first tap.
   }
 }
 
@@ -34,10 +45,10 @@ export default function AmbientAudio() {
   const audioRef = useRef(null);
   const fadeFrameRef = useRef(0);
   const fadeGenRef = useRef(0);
-  const userPausedRef = useRef(readPreference() === "muted");
+  const userPausedRef = useRef(false);
   const unlockArmedRef = useRef(false);
-  const resumeLockRef = useRef(false);
-  const startPlaybackRef = useRef(async () => false);
+  const unlockHandlerRef = useRef(() => {});
+  const startFromGestureRef = useRef(() => {});
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
@@ -45,12 +56,14 @@ export default function AmbientAudio() {
     if (!audio) return undefined;
 
     let cancelled = false;
+    clearLegacyPreference();
+    userPausedRef.current = readSessionPause();
 
     const setVolume = (value) => {
       try {
         audio.volume = clampVolume(value);
       } catch {
-        // Some mobile browsers treat volume as read-only.
+        // iOS Safari treats HTMLMediaElement.volume as read-only.
       }
     };
 
@@ -98,61 +111,72 @@ export default function AmbientAudio() {
     const disarmUnlock = () => {
       if (!unlockArmedRef.current) return;
       unlockArmedRef.current = false;
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
+      UNLOCK_EVENTS.forEach((type) => {
+        window.removeEventListener(type, unlockHandlerRef.current, UNLOCK_OPTIONS);
+      });
     };
 
     const armUnlock = () => {
       if (cancelled || unlockArmedRef.current || userPausedRef.current) return;
       unlockArmedRef.current = true;
-      window.addEventListener("pointerdown", unlock, { passive: true });
-      window.addEventListener("keydown", unlock, { passive: true });
+      UNLOCK_EVENTS.forEach((type) => {
+        window.addEventListener(type, unlockHandlerRef.current, UNLOCK_OPTIONS);
+      });
     };
 
-    const startPlayback = async (fadeMs, { resetVolume = true } = {}) => {
-      if (cancelled || userPausedRef.current) return false;
+    const startFromGesture = (fadeMs, { resetVolume = true } = {}) => {
+      if (cancelled || userPausedRef.current) return;
       cancelFade();
       if (resetVolume) setVolume(0);
+
+      let playAttempt;
       try {
-        await audio.play();
-        if (cancelled || userPausedRef.current) {
-          audio.pause();
-          syncPlaying();
-          return false;
-        }
-        disarmUnlock();
-        fadeTo(TARGET_VOLUME, fadeMs);
-        syncPlaying();
-        return true;
+        playAttempt = audio.play();
       } catch {
         syncPlaying();
         if (!userPausedRef.current) armUnlock();
-        return false;
+        return;
       }
+
+      Promise.resolve(playAttempt)
+        .then(() => {
+          if (cancelled || userPausedRef.current) {
+            audio.pause();
+            syncPlaying();
+            return;
+          }
+          disarmUnlock();
+          fadeTo(TARGET_VOLUME, fadeMs);
+          syncPlaying();
+        })
+        .catch(() => {
+          syncPlaying();
+          if (!userPausedRef.current) armUnlock();
+        });
     };
 
-    startPlaybackRef.current = startPlayback;
+    startFromGestureRef.current = startFromGesture;
 
     const resumeIfNeeded = () => {
-      if (cancelled || userPausedRef.current || document.hidden || resumeLockRef.current) return;
+      if (cancelled || userPausedRef.current || document.hidden) return;
       if (!audio.paused && !audio.ended) {
         if (readVolume() < TARGET_VOLUME - 0.01) fadeTo(TARGET_VOLUME, TOGGLE_FADE_IN_MS);
         return;
       }
-      resumeLockRef.current = true;
-      startPlayback(TOGGLE_FADE_IN_MS, { resetVolume: audio.currentTime < 0.05 }).finally(() => {
-        resumeLockRef.current = false;
-      });
+      armUnlock();
+      startFromGesture(TOGGLE_FADE_IN_MS, { resetVolume: audio.currentTime < 0.05 });
     };
 
-    function unlock(event) {
-      if (cancelled || fromToggle(event) || userPausedRef.current) return;
+    const unlock = (event) => {
+      if (cancelled || userPausedRef.current || fromToggle(event)) return;
       if (!audio.paused && !audio.ended) {
         disarmUnlock();
         return;
       }
-      startPlayback(AUTO_FADE_MS);
-    }
+      startFromGesture(AUTO_FADE_MS);
+    };
+
+    unlockHandlerRef.current = unlock;
 
     const onPlay = () => {
       syncPlaying();
@@ -171,7 +195,7 @@ export default function AmbientAudio() {
       } catch {
         // Ignore seek failures and still try to restart.
       }
-      startPlayback(TOGGLE_FADE_IN_MS, { resetVolume: false });
+      startFromGesture(TOGGLE_FADE_IN_MS, { resetVolume: false });
     };
 
     const onError = () => {
@@ -196,9 +220,8 @@ export default function AmbientAudio() {
       audio.pause();
       syncPlaying();
     } else {
-      startPlayback(AUTO_FADE_MS).then((started) => {
-        if (!started && !cancelled) armUnlock();
-      });
+      armUnlock();
+      startFromGesture(AUTO_FADE_MS);
     }
 
     return () => {
@@ -216,17 +239,17 @@ export default function AmbientAudio() {
     };
   }, []);
 
-  const toggle = async () => {
+  const toggle = () => {
     const audio = audioRef.current;
     if (!audio) return;
 
     if (!audio.paused && !audio.ended) {
       userPausedRef.current = true;
-      writePreference("muted");
-      const fadeOutThenPause = () => {
-        audio.pause();
-        setIsPlaying(false);
-      };
+      writeSessionPreference("muted");
+      UNLOCK_EVENTS.forEach((type) => {
+        window.removeEventListener(type, unlockHandlerRef.current, UNLOCK_OPTIONS);
+      });
+      unlockArmedRef.current = false;
 
       fadeGenRef.current += 1;
       if (fadeFrameRef.current) {
@@ -256,7 +279,8 @@ export default function AmbientAudio() {
           return;
         }
         fadeFrameRef.current = 0;
-        fadeOutThenPause();
+        audio.pause();
+        setIsPlaying(false);
       };
 
       fadeFrameRef.current = window.requestAnimationFrame(tick);
@@ -264,13 +288,13 @@ export default function AmbientAudio() {
     }
 
     userPausedRef.current = false;
-    writePreference("playing");
-    await startPlaybackRef.current(TOGGLE_FADE_IN_MS);
+    writeSessionPreference("playing");
+    startFromGestureRef.current(TOGGLE_FADE_IN_MS);
   };
 
   return (
     <>
-      <audio ref={audioRef} loop preload="metadata" playsInline src="/audio/apero-hour.mp3" />
+      <audio ref={audioRef} loop preload="auto" playsInline src="/audio/apero-hour.mp3" />
       <button
         type="button"
         data-ambient-toggle=""
