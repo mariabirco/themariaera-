@@ -50,8 +50,9 @@ export default function AmbientAudio() {
     const started = performance.now();
 
     const tick = (now) => {
-      const progress = Math.min(1, (now - started) / duration);
-      audio.volume = start + (target - start) * progress;
+      const progress = Math.min(1, Math.max(0, (now - started) / duration));
+      const nextVolume = start + (target - start) * progress;
+      audio.volume = Math.min(1, Math.max(0, nextVolume));
       if (progress < 1) {
         fadeRef.current = window.requestAnimationFrame(tick);
         return;
