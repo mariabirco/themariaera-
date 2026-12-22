@@ -38,13 +38,17 @@ export default function Pillars() {
   return (
     <Section id="pillars" className="band-sand" edgeFill={BRIGHT} edgeVariant={1}>
       <Reveal>
-        <p className="eyebrow text-navy">5W to Freedom</p>
-        <h2 className="section-title mt-5 max-w-xl text-4xl text-navy sm:text-5xl lg:text-[3.4rem]">
-          Five ways back to yourself.
-        </h2>
-        <p className="copy mt-6 max-w-xl text-base text-navy sm:text-lg">
-          Wake, walk, work, wonder, and wellness. Five quiet practices for a body that feels free, and a life with room to breathe.
-        </p>
+        <div className="pillars-header">
+          <div className="pillars-header-copy">
+            <p className="eyebrow text-navy">5Ws to Freedom</p>
+            <h2 className="section-title mt-5 max-w-xl text-4xl text-navy sm:text-5xl lg:text-[3.4rem]">
+              Five ways back to yourself.
+            </h2>
+          </div>
+          <p className="pillars-aside">
+            Wake, walk, work, wonder, and wellness. Five quiet practices for a body that feels free, and a life with room to breathe.
+          </p>
+        </div>
       </Reveal>
 
       <ol className="pillar-list mt-12 space-y-5 sm:mt-16 sm:space-y-6">

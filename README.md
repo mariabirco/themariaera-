@@ -27,13 +27,13 @@ This is a static site built with Vite, React, and Tailwind CSS. There is no serv
 | --- | --- |
 | `src/components/Navbar.jsx` | Sticky header, wordmark, and links |
 | `src/components/Hero.jsx` | Opening statement |
-| `src/components/Pillars.jsx` | 5W to Freedom |
+| `src/components/Pillars.jsx` | 5Ws to Freedom |
 | `src/components/About.jsx` | Share Maria's Story |
 | `src/components/Coaching.jsx` | Coaching offerings |
 | `src/components/Connect.jsx` | Book a discovery call |
 | `src/components/Footer.jsx` | Closing line |
 
-Brand colors, Cormorant Garamond, and Inter are in `src/index.css`. Put photos in `public/images/` and use them as `/images/your-photo.jpg`.
+Brand colors, Cormorant Garamond, and Inter are in `src/index.css`. Story photos live in `public/images/`: `maria-childhood-lorseene.jpg` and `maria-bixby-conservatory.jpg`.
 
 ## Deploy on Cloudflare Pages
 

@@ -5,7 +5,7 @@
 
     Navbar.jsx     wordmark and links
     Hero.jsx       opening statement and discovery call
-    Pillars.jsx    5W to Freedom
+    Pillars.jsx    5Ws to Freedom
     About.jsx      Share Maria's Story
     Coaching.jsx   ways to work together
     Connect.jsx    discovery call
