@@ -1,8 +1,8 @@
+import PaintReveal, { StoryNarrative } from "./PaintReveal.jsx";
 import Reveal from "./Reveal.jsx";
 import Section from "./Section.jsx";
 
 const IVORY = "#FAF7F2";
-
 const paragraphs = [
   "Every woman carries a version of herself that has been waiting to be painted into a frame. Like a clean canvas waiting for the first brushstroke, my own name waited patiently for me to grow into her. She has been with me all along, held close through every season of my life. I could whisper her, yet for so long I could not see her. Through the years of working and giving, of being available to everyone and keeping everything together, she stays beside me, present and yet unseen. Waiting for that moment, I would be fully embracing her.",
   "That moment has arrived with softness, honesty, and openness. I am bringing the whole picture together and painting myself free. Maria is my first name written Ma. Lorseene. For so long, she lived inside those two short letters with a dot, and that dot felt like the end, a period stopping her right there before her story could even be shared. I am showing Ma. in full now because she is not just an abbreviation that stops at a dot. So many women who share this name quietly wonder why they never get to write it in full or live to their fullest potential. Stepping forward as Maria is my way of turning that period into the first splash of color. Something in me was sitting in the dark corner of the frame, and now I am coloring every corner of my life.",
@@ -12,44 +12,84 @@ const paragraphs = [
   "Each day I wake up with intention, and the day unfolds like a blank canvas waiting for my hand. I begin with a soft brush stroke of gratitude and clarity, and that presence carries me into every walk, where each gentle step flows into the day. From that awareness, my work focuses on achieving a goal, shaping a life toward freedom. In the moments of wonder, I open my eyes to the beauty already around me, adding light and color to the smallest detail. Through every honest choice for my wellness, nourishing my gut and honoring my body with care, the whole portrait settles into lasting peace. By nightfall, with all five W's gently fulfilled, I drift into a restful sleep, feeling full, grateful for a day well lived. Each day I choose to show up for myself with a new reality. It is a promise I keep with color I choose myself, from the first light of opening my eyes to the restful close of a peaceful evening. I meet myself with softness, guidance, honesty, and an open heart. I am painting the woman I am becoming and the life I truly enjoy, one color at a time. I love sharing this energy openly with you because you belong here too. With space to breathe, picking the right brush, and paint a life gently becoming the version of yourself you were always meant to create.",
 ];
 
+function JourneyFrame({ src, alt, caption, variant, width, height }) {
+  return (
+    <figure className={`portrait portrait-${variant}`}>
+      <div className="portrait-halo" aria-hidden="true" />
+      <div className="portrait-arch">
+        <img src={src} alt={alt} width={width} height={height} decoding="async" />
+      </div>
+      <figcaption>
+        <span className="portrait-caption">{caption}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function About() {
   return (
     <Section id="story" className="band-bright" edgeFill={IVORY} edgeVariant={2}>
       <div className="story-layout">
-        <Reveal className="story-heading">
-          <p className="eyebrow text-navy">Share Maria's Story</p>
-          <h2 className="section-title mt-5 max-w-md text-4xl text-navy sm:text-5xl lg:text-[3.4rem]">
-            A Life Becoming.
+        <div className="story-heading">
+          <Reveal>
+            <p className="eyebrow text-navy">Share Maria's Story</p>
+          </Reveal>
+          <h2 className="section-title life-becoming mt-5 max-w-md text-[2.05rem] text-navy sm:text-[2.55rem] lg:text-[3.05rem]">
+            <span className="life-becoming-glow" aria-hidden="true" />
+            <span className="life-becoming-stardust" aria-hidden="true" />
+            <span className="life-becoming-sparkles" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </span>
+            <PaintReveal as="span" className="life-becoming-text" text="A Life Becoming." pace="heading" delay={180} />
           </h2>
-        </Reveal>
+        </div>
 
         <Reveal className="story-portrait" delay={80}>
-          <figure className="portrait">
-            <div className="portrait-halo" aria-hidden="true" />
-            <div className="portrait-arch">
-              <img
-                src="/images/maria-portrait.png"
-                alt="Maria Birco, gut health and body transformation coach"
-                width="1000"
-                height="1000"
-                decoding="async"
-              />
-            </div>
-            <figcaption>
-              <span className="font-serif text-3xl italic text-navy">Maria Birco</span>
-              <span className="copy text-sm tracking-wide text-navy">Gut health and body transformation</span>
-            </figcaption>
-          </figure>
+          <JourneyFrame
+            src="/images/maria-bixby-conservatory.jpg"
+            alt="Maria Birco today in a sunlit conservatory, holding her Pomeranian Bixby"
+            caption="Maria today, with Bixby"
+            variant="present"
+            width="1500"
+            height="2014"
+          />
         </Reveal>
 
-        <Reveal className="story-body" delay={140}>
-          <div className="copy max-w-xl space-y-5 text-base text-navy sm:text-lg">
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          <p className="lede mt-8 max-w-md">Picture yourself in your peaceful home.</p>
-        </Reveal>
+        <div className="story-body">
+          <StoryNarrative
+            paragraphs={paragraphs}
+            closingLine="Picture yourself in your peaceful home."
+            insertAfter={1}
+            insert={
+              <div className="story-lorseene-wrap">
+                <figure className="portrait portrait-childhood story-lorseene">
+                  <div className="portrait-halo" aria-hidden="true" />
+                  <div className="portrait-arch">
+                    <img
+                      src="/images/maria-childhood-lorseene.jpg"
+                      alt="Lorseene, age 7, standing on a Philippine street"
+                      width="1500"
+                      height="2667"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption>
+                    <span className="portrait-caption">Lorseene, age 7</span>
+                  </figcaption>
+                </figure>
+              </div>
+            }
+          />
+        </div>
       </div>
     </Section>
   );

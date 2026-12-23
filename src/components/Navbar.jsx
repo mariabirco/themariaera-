@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import WaveDivider from "./WaveDivider.jsx";
 
 const links = [
-  { href: "#pillars", label: "5W to Freedom" },
+  { href: "#pillars", label: "5Ws to Freedom" },
   { href: "#story", label: "Maria's Story" },
   { href: "#coaching", label: "Coaching" },
   { href: "#connect", label: "Connect" },

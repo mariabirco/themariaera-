@@ -31,6 +31,9 @@ export default function Footer() {
           themariaera.com
         </a>
       </p>
+      <p className="copy mt-3 max-w-md mx-auto text-[0.68rem] leading-relaxed tracking-[0.04em] text-navy/70">
+        Ambient music: "Apero Hour" by Kevin MacLeod (incompetech.com), CC BY 4.0.
+      </p>
     </footer>
   );
 }
